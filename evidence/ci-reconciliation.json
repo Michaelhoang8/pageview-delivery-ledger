@@ -1,0 +1,1746 @@
+{
+  "schema": 1,
+  "executed_at_utc": "2026-11-29T06:49:16.482808+00:00",
+  "scope": "ci",
+  "database": "ledger_ci_1795934948862614000",
+  "state_path": "runtime/ledger_ci_1795934948862614000.bolt",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "clickhouse_version": "26.8.50.9",
+  "source_manifest_sha256": "73f1807edb7b885afc51879c4b44a217d227347e031c0e87c74e87015b5b24e8",
+  "rows": 560376,
+  "views": "1146020",
+  "hours": [
+    {
+      "source": "data/ci/pageviews-20261128-000000.gz",
+      "interval_end_utc": "2026-11-28T00:00:00Z",
+      "oracle": {
+        "rows": 236079,
+        "raw_bytes": 6665949,
+        "views": "536700",
+        "raw_sha256": "128ecc8cedc3ad1f82bc503e67e91d773f52a591f6624081de29881a18cd49bc",
+        "projects": {
+          "fr": {
+            "rows": 87277,
+            "views": 137564
+          },
+          "fr.m": {
+            "rows": 148802,
+            "views": 399136
+          }
+        }
+      },
+      "receipt": {
+        "key": "ci-hour-00",
+        "interval_end_utc": "2026-11-28T00:00:00Z",
+        "revision": 1,
+        "compressed_sha256": "b7d0e726146bb0a9dff9d7cc2d3d1e6e1232422fee0fc83a8660e5ed54809b95",
+        "raw_sha256": "128ecc8cedc3ad1f82bc503e67e91d773f52a591f6624081de29881a18cd49bc",
+        "rows": 236079,
+        "views": "536700",
+        "acknowledged_utc": "2026-11-29T06:49:10.3491158Z"
+      },
+      "delivery_wall_ms": 1053.815,
+      "database_roundtrip": {
+        "raw_sha256": "128ecc8cedc3ad1f82bc503e67e91d773f52a591f6624081de29881a18cd49bc",
+        "raw_bytes": 6665949,
+        "projects": [
+          {
+            "project": "fr",
+            "rows": "87277",
+            "views": "137564"
+          },
+          {
+            "project": "fr.m",
+            "rows": "148802",
+            "views": "399136"
+          }
+        ]
+      }
+    },
+    {
+      "source": "data/ci/pageviews-20261128-010000.gz",
+      "interval_end_utc": "2026-11-28T01:00:00Z",
+      "oracle": {
+        "rows": 183245,
+        "raw_bytes": 5176653,
+        "views": "358706",
+        "raw_sha256": "e785bd4a07d90805cc19c67c95aff4d6b43a9a4788b3ce495b59e92c4520231f",
+        "projects": {
+          "fr": {
+            "rows": 72656,
+            "views": 105486
+          },
+          "fr.m": {
+            "rows": 110589,
+            "views": 253220
+          }
+        }
+      },
+      "receipt": {
+        "key": "ci-hour-01",
+        "interval_end_utc": "2026-11-28T01:00:00Z",
+        "revision": 1,
+        "compressed_sha256": "0e38108dc723858f99b9c0b71a322e6c8e217ada4ddc567cb9e2c59828846197",
+        "raw_sha256": "e785bd4a07d90805cc19c67c95aff4d6b43a9a4788b3ce495b59e92c4520231f",
+        "rows": 183245,
+        "views": "358706",
+        "acknowledged_utc": "2026-11-29T06:49:11.589Z"
+      },
+      "delivery_wall_ms": 917.109,
+      "database_roundtrip": {
+        "raw_sha256": "e785bd4a07d90805cc19c67c95aff4d6b43a9a4788b3ce495b59e92c4520231f",
+        "raw_bytes": 5176653,
+        "projects": [
+          {
+            "project": "fr",
+            "rows": "72656",
+            "views": "105486"
+          },
+          {
+            "project": "fr.m",
+            "rows": "110589",
+            "views": "253220"
+          }
+        ]
+      }
+    },
+    {
+      "source": "data/ci/pageviews-20261128-020000.gz",
+      "interval_end_utc": "2026-11-28T02:00:00Z",
+      "oracle": {
+        "rows": 141052,
+        "raw_bytes": 3973495,
+        "views": "250614",
+        "raw_sha256": "ed8348ae16a73a9f0c1443cc499861c540c3ed26f99c8e96d5238aebf5238f16",
+        "projects": {
+          "fr": {
+            "rows": 57067,
+            "views": 79608
+          },
+          "fr.m": {
+            "rows": 83985,
+            "views": 171006
+          }
+        }
+      },
+      "receipt": {
+        "key": "ci-hour-02",
+        "interval_end_utc": "2026-11-28T02:00:00Z",
+        "revision": 1,
+        "compressed_sha256": "1d0cefbc96c7d6d3e720bf6efb7a82801f2c79cbefc86049bb83ea4a19a10609",
+        "raw_sha256": "ed8348ae16a73a9f0c1443cc499861c540c3ed26f99c8e96d5238aebf5238f16",
+        "rows": 141052,
+        "views": "250614",
+        "acknowledged_utc": "2026-11-29T06:49:12.4913606Z"
+      },
+      "delivery_wall_ms": 656.37,
+      "database_roundtrip": {
+        "raw_sha256": "ed8348ae16a73a9f0c1443cc499861c540c3ed26f99c8e96d5238aebf5238f16",
+        "raw_bytes": 3973495,
+        "projects": [
+          {
+            "project": "fr",
+            "rows": "57067",
+            "views": "79608"
+          },
+          {
+            "project": "fr.m",
+            "rows": "83985",
+            "views": "171006"
+          }
+        ]
+      }
+    }
+  ],
+  "container_restart": null,
+  "ledger": {
+    "audit": [
+      {
+        "sequence": 1,
+        "delivery_key": "ci-hour-00",
+        "from": "",
+        "to": "accepted",
+        "reason": "payload_and_identity_committed",
+        "at_utc": "2026-11-29T06:49:09.3781077Z"
+      },
+      {
+        "sequence": 2,
+        "delivery_key": "ci-hour-00",
+        "from": "accepted",
+        "to": "staging",
+        "reason": "build_from_authoritative_payload",
+        "at_utc": "2026-11-29T06:49:09.4511451Z"
+      },
+      {
+        "sequence": 3,
+        "delivery_key": "ci-hour-00",
+        "from": "staging",
+        "to": "validated",
+        "reason": "source_bytes_and_columns_verified",
+        "at_utc": "2026-11-29T06:49:10.0926918Z"
+      },
+      {
+        "sequence": 4,
+        "delivery_key": "ci-hour-00",
+        "from": "validated",
+        "to": "publishing",
+        "reason": "publication_intent_committed",
+        "at_utc": "2026-11-29T06:49:10.0932088Z"
+      },
+      {
+        "sequence": 5,
+        "delivery_key": "ci-hour-00",
+        "from": "publishing",
+        "to": "published",
+        "reason": "complete_partition_recorded",
+        "at_utc": "2026-11-29T06:49:10.3480772Z"
+      },
+      {
+        "sequence": 6,
+        "delivery_key": "ci-hour-00",
+        "from": "published",
+        "to": "acknowledged",
+        "reason": "receipt_committed_payload_released",
+        "at_utc": "2026-11-29T06:49:10.3491158Z"
+      },
+      {
+        "sequence": 7,
+        "delivery_key": "ci-hour-01",
+        "from": "",
+        "to": "accepted",
+        "reason": "payload_and_identity_committed",
+        "at_utc": "2026-11-29T06:49:10.6902733Z"
+      },
+      {
+        "sequence": 8,
+        "delivery_key": "ci-hour-01",
+        "from": "accepted",
+        "to": "staging",
+        "reason": "build_from_authoritative_payload",
+        "at_utc": "2026-11-29T06:49:10.740604Z"
+      },
+      {
+        "sequence": 9,
+        "delivery_key": "ci-hour-01",
+        "from": "staging",
+        "to": "validated",
+        "reason": "source_bytes_and_columns_verified",
+        "at_utc": "2026-11-29T06:49:11.3529662Z"
+      },
+      {
+        "sequence": 10,
+        "delivery_key": "ci-hour-01",
+        "from": "validated",
+        "to": "publishing",
+        "reason": "publication_intent_committed",
+        "at_utc": "2026-11-29T06:49:11.3539892Z"
+      },
+      {
+        "sequence": 11,
+        "delivery_key": "ci-hour-01",
+        "from": "publishing",
+        "to": "published",
+        "reason": "complete_partition_recorded",
+        "at_utc": "2026-11-29T06:49:11.5879932Z"
+      },
+      {
+        "sequence": 12,
+        "delivery_key": "ci-hour-01",
+        "from": "published",
+        "to": "acknowledged",
+        "reason": "receipt_committed_payload_released",
+        "at_utc": "2026-11-29T06:49:11.589Z"
+      },
+      {
+        "sequence": 13,
+        "delivery_key": "ci-hour-02",
+        "from": "",
+        "to": "accepted",
+        "reason": "payload_and_identity_committed",
+        "at_utc": "2026-11-29T06:49:11.8536271Z"
+      },
+      {
+        "sequence": 14,
+        "delivery_key": "ci-hour-02",
+        "from": "accepted",
+        "to": "staging",
+        "reason": "build_from_authoritative_payload",
+        "at_utc": "2026-11-29T06:49:11.8951148Z"
+      },
+      {
+        "sequence": 15,
+        "delivery_key": "ci-hour-02",
+        "from": "staging",
+        "to": "validated",
+        "reason": "source_bytes_and_columns_verified",
+        "at_utc": "2026-11-29T06:49:12.2948189Z"
+      },
+      {
+        "sequence": 16,
+        "delivery_key": "ci-hour-02",
+        "from": "validated",
+        "to": "publishing",
+        "reason": "publication_intent_committed",
+        "at_utc": "2026-11-29T06:49:12.295849Z"
+      },
+      {
+        "sequence": 17,
+        "delivery_key": "ci-hour-02",
+        "from": "publishing",
+        "to": "published",
+        "reason": "complete_partition_recorded",
+        "at_utc": "2026-11-29T06:49:12.4908447Z"
+      },
+      {
+        "sequence": 18,
+        "delivery_key": "ci-hour-02",
+        "from": "published",
+        "to": "acknowledged",
+        "reason": "receipt_committed_payload_released",
+        "at_utc": "2026-11-29T06:49:12.4913606Z"
+      }
+    ],
+    "deliveries": [
+      {
+        "key": "ci-hour-00",
+        "interval_end_utc": "2026-11-28T00:00:00Z",
+        "expected_revision": 0,
+        "sequence": 1,
+        "revision": 1,
+        "compressed_sha256": "b7d0e726146bb0a9dff9d7cc2d3d1e6e1232422fee0fc83a8660e5ed54809b95",
+        "compressed_bytes": 1993758,
+        "state": "acknowledged",
+        "stats": {
+          "rows": 236079,
+          "raw_bytes": 6665949,
+          "views": "536700",
+          "raw_sha256": "128ecc8cedc3ad1f82bc503e67e91d773f52a591f6624081de29881a18cd49bc",
+          "projects": {
+            "fr": 87277,
+            "fr.m": 148802
+          }
+        },
+        "stage_table": "stage_761bbba3f37a2987f96ac8cb",
+        "attempts": 1,
+        "created_utc": "2026-11-29T06:49:09.3781077Z",
+        "updated_utc": "2026-11-29T06:49:10.3491158Z",
+        "receipt": {
+          "key": "ci-hour-00",
+          "interval_end_utc": "2026-11-28T00:00:00Z",
+          "revision": 1,
+          "compressed_sha256": "b7d0e726146bb0a9dff9d7cc2d3d1e6e1232422fee0fc83a8660e5ed54809b95",
+          "raw_sha256": "128ecc8cedc3ad1f82bc503e67e91d773f52a591f6624081de29881a18cd49bc",
+          "rows": 236079,
+          "views": "536700",
+          "acknowledged_utc": "2026-11-29T06:49:10.3491158Z"
+        }
+      },
+      {
+        "key": "ci-hour-01",
+        "interval_end_utc": "2026-11-28T01:00:00Z",
+        "expected_revision": 0,
+        "sequence": 2,
+        "revision": 1,
+        "compressed_sha256": "0e38108dc723858f99b9c0b71a322e6c8e217ada4ddc567cb9e2c59828846197",
+        "compressed_bytes": 1572512,
+        "state": "acknowledged",
+        "stats": {
+          "rows": 183245,
+          "raw_bytes": 5176653,
+          "views": "358706",
+          "raw_sha256": "e785bd4a07d90805cc19c67c95aff4d6b43a9a4788b3ce495b59e92c4520231f",
+          "projects": {
+            "fr": 72656,
+            "fr.m": 110589
+          }
+        },
+        "stage_table": "stage_e87363cd659398c78d2535ac",
+        "attempts": 1,
+        "created_utc": "2026-11-29T06:49:10.6902733Z",
+        "updated_utc": "2026-11-29T06:49:11.589Z",
+        "receipt": {
+          "key": "ci-hour-01",
+          "interval_end_utc": "2026-11-28T01:00:00Z",
+          "revision": 1,
+          "compressed_sha256": "0e38108dc723858f99b9c0b71a322e6c8e217ada4ddc567cb9e2c59828846197",
+          "raw_sha256": "e785bd4a07d90805cc19c67c95aff4d6b43a9a4788b3ce495b59e92c4520231f",
+          "rows": 183245,
+          "views": "358706",
+          "acknowledged_utc": "2026-11-29T06:49:11.589Z"
+        }
+      },
+      {
+        "key": "ci-hour-02",
+        "interval_end_utc": "2026-11-28T02:00:00Z",
+        "expected_revision": 0,
+        "sequence": 3,
+        "revision": 1,
+        "compressed_sha256": "1d0cefbc96c7d6d3e720bf6efb7a82801f2c79cbefc86049bb83ea4a19a10609",
+        "compressed_bytes": 1222370,
+        "state": "acknowledged",
+        "stats": {
+          "rows": 141052,
+          "raw_bytes": 3973495,
+          "views": "250614",
+          "raw_sha256": "ed8348ae16a73a9f0c1443cc499861c540c3ed26f99c8e96d5238aebf5238f16",
+          "projects": {
+            "fr": 57067,
+            "fr.m": 83985
+          }
+        },
+        "stage_table": "stage_da119a2791e17e349bdca9aa",
+        "attempts": 1,
+        "created_utc": "2026-11-29T06:49:11.8536271Z",
+        "updated_utc": "2026-11-29T06:49:12.4913606Z",
+        "receipt": {
+          "key": "ci-hour-02",
+          "interval_end_utc": "2026-11-28T02:00:00Z",
+          "revision": 1,
+          "compressed_sha256": "1d0cefbc96c7d6d3e720bf6efb7a82801f2c79cbefc86049bb83ea4a19a10609",
+          "raw_sha256": "ed8348ae16a73a9f0c1443cc499861c540c3ed26f99c8e96d5238aebf5238f16",
+          "rows": 141052,
+          "views": "250614",
+          "acknowledged_utc": "2026-11-29T06:49:12.4913606Z"
+        }
+      }
+    ],
+    "partitions": [
+      {
+        "interval_end_utc": "2026-11-28T00:00:00Z",
+        "revision": 1,
+        "delivery_key": "ci-hour-00",
+        "stats": {
+          "rows": 236079,
+          "raw_bytes": 6665949,
+          "views": "536700",
+          "raw_sha256": "128ecc8cedc3ad1f82bc503e67e91d773f52a591f6624081de29881a18cd49bc",
+          "projects": {
+            "fr": 87277,
+            "fr.m": 148802
+          }
+        }
+      },
+      {
+        "interval_end_utc": "2026-11-28T01:00:00Z",
+        "revision": 1,
+        "delivery_key": "ci-hour-01",
+        "stats": {
+          "rows": 183245,
+          "raw_bytes": 5176653,
+          "views": "358706",
+          "raw_sha256": "e785bd4a07d90805cc19c67c95aff4d6b43a9a4788b3ce495b59e92c4520231f",
+          "projects": {
+            "fr": 72656,
+            "fr.m": 110589
+          }
+        }
+      },
+      {
+        "interval_end_utc": "2026-11-28T02:00:00Z",
+        "revision": 1,
+        "delivery_key": "ci-hour-02",
+        "stats": {
+          "rows": 141052,
+          "raw_bytes": 3973495,
+          "views": "250614",
+          "raw_sha256": "ed8348ae16a73a9f0c1443cc499861c540c3ed26f99c8e96d5238aebf5238f16",
+          "projects": {
+            "fr": 57067,
+            "fr.m": 83985
+          }
+        }
+      }
+    ]
+  },
+  "query_scope": "Identical key queries over identical rows; warm local runs, one warmup and seven alternating repetitions per layout. Query result cache and query condition cache explicitly disabled to isolate the sorting-key effect. Filesystem/mark caches remain warm; no production throughput or cold-cache claim.",
+  "query_cases": [
+    {
+      "project": "fr",
+      "title_token_hex": "22275469735f54696d655f666f725f5c22546f72747572652c5c225f5072696e6365737322",
+      "title_display": "\"'Tis_Time_for_\\\"Torture,\\\"_Princess\"",
+      "expected": [
+        {
+          "interval_end": "2026-11-28 00:00:00",
+          "views": "1"
+        }
+      ],
+      "measurements": {
+        "pageviews": {
+          "query_ids": [
+            "ledger-1795934948862614000-0-0-pageviews",
+            "ledger-1795934948862614000-0-1-pageviews",
+            "ledger-1795934948862614000-0-2-pageviews",
+            "ledger-1795934948862614000-0-3-pageviews",
+            "ledger-1795934948862614000-0-4-pageviews",
+            "ledger-1795934948862614000-0-5-pageviews",
+            "ledger-1795934948862614000-0-6-pageviews"
+          ],
+          "wall_ms": [
+            4.8349,
+            4.6005,
+            4.7586,
+            18.2254,
+            4.334,
+            19.6221,
+            14.9964
+          ],
+          "explain_indexes": "Output: toString(interval_end), toString(views)\n\nSorting (Sorting for ORDER BY)\n\u2502  Sort description: toString(interval_end) ASC\n\u2514\u2500\u2500ReadFromMergeTree (ledger_ci_1795934948862614000.pageviews)\n      Read type: Default\n      Parts: 1 | Granules: 1\n      Output: toString(interval_end), toString(views)\n      Prewhere filter\n      Prewhere filter column:  project = \\'fr\\' AND page_title_token = \\'\"\\\\\\'Tis_Time_for_\\\\\\\\\"Torture,\\\\\\\\\"_Princess\"\\'\n      Indexes:\n        Min-Max\n          Condition: true\n          Parts: 3/3\n          Granules: 70/70\n        Partition\n          Condition: true\n          Parts: 3/3\n          Granules: 70/70\n        PrimaryKey\n          Keys:\n            project\n            page_title_token\n          Condition: and((page_title_token in [\\'\"\\\\\\'Tis_Time_for_\\\\\\\\\"Torture,\\\\\\\\\"_Princess\"\\', \\'\"\\\\\\'Tis_Time_for_\\\\\\\\\"Torture,\\\\\\\\\"_Princess\"\\']), (project in [\\'fr\\', \\'fr\\']))\n          Parts: 1/3\n          Granules: 1/70\n          Search Algorithm: binary search\n        Ranges: 1\n",
+          "query_log": [
+            {
+              "query_id": "ledger-1795934948862614000-0-0-pageviews",
+              "query_duration_ms": 3,
+              "read_rows": "8192",
+              "read_bytes": "171595",
+              "memory_usage": "7551625"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-0-1-pageviews",
+              "query_duration_ms": 3,
+              "read_rows": "8192",
+              "read_bytes": "171595",
+              "memory_usage": "7551561"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-0-2-pageviews",
+              "query_duration_ms": 3,
+              "read_rows": "8192",
+              "read_bytes": "171595",
+              "memory_usage": "7551561"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-0-3-pageviews",
+              "query_duration_ms": 3,
+              "read_rows": "8192",
+              "read_bytes": "171595",
+              "memory_usage": "7551561"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-0-4-pageviews",
+              "query_duration_ms": 2,
+              "read_rows": "8192",
+              "read_bytes": "171595",
+              "memory_usage": "7551561"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-0-5-pageviews",
+              "query_duration_ms": 3,
+              "read_rows": "8192",
+              "read_bytes": "171595",
+              "memory_usage": "7551561"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-0-6-pageviews",
+              "query_duration_ms": 3,
+              "read_rows": "8192",
+              "read_bytes": "171595",
+              "memory_usage": "7551561"
+            }
+          ],
+          "median_wall_ms": 4.8349
+        },
+        "ordinal_baseline": {
+          "query_ids": [
+            "ledger-1795934948862614000-0-0-ordinal_baseline",
+            "ledger-1795934948862614000-0-1-ordinal_baseline",
+            "ledger-1795934948862614000-0-2-ordinal_baseline",
+            "ledger-1795934948862614000-0-3-ordinal_baseline",
+            "ledger-1795934948862614000-0-4-ordinal_baseline",
+            "ledger-1795934948862614000-0-5-ordinal_baseline",
+            "ledger-1795934948862614000-0-6-ordinal_baseline"
+          ],
+          "wall_ms": [
+            16.7992,
+            14.4812,
+            14.7701,
+            14.3846,
+            37.9025,
+            16.1196,
+            24.4706
+          ],
+          "explain_indexes": "Output: toString(interval_end), toString(views)\n\nSorting (Sorting for ORDER BY)\n\u2502  Sort description: toString(interval_end) ASC\n\u2514\u2500\u2500ReadFromMergeTree (ledger_ci_1795934948862614000.ordinal_baseline)\n      Read type: Default\n      Parts: 3 | Granules: 70\n      Output: toString(interval_end), toString(views)\n      Prewhere filter\n      Prewhere filter column:  page_title_token = \\'\"\\\\\\'Tis_Time_for_\\\\\\\\\"Torture,\\\\\\\\\"_Princess\"\\' AND project = \\'fr\\'\n      Indexes:\n        Min-Max\n          Condition: true\n          Parts: 3/3\n          Granules: 70/70\n        Partition\n          Condition: true\n          Parts: 3/3\n          Granules: 70/70\n        PrimaryKey\n          Condition: true\n          Parts: 3/3\n          Granules: 70/70\n        Ranges: 3\n",
+          "query_log": [
+            {
+              "query_id": "ledger-1795934948862614000-0-0-ordinal_baseline",
+              "query_duration_ms": 15,
+              "read_rows": "560376",
+              "read_bytes": "5576041",
+              "memory_usage": "7708625"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-0-1-ordinal_baseline",
+              "query_duration_ms": 12,
+              "read_rows": "560376",
+              "read_bytes": "5576041",
+              "memory_usage": "7708625"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-0-2-ordinal_baseline",
+              "query_duration_ms": 13,
+              "read_rows": "560376",
+              "read_bytes": "5576041",
+              "memory_usage": "7708625"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-0-3-ordinal_baseline",
+              "query_duration_ms": 12,
+              "read_rows": "560376",
+              "read_bytes": "5576041",
+              "memory_usage": "7708625"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-0-4-ordinal_baseline",
+              "query_duration_ms": 13,
+              "read_rows": "560376",
+              "read_bytes": "5576041",
+              "memory_usage": "7708785"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-0-5-ordinal_baseline",
+              "query_duration_ms": 14,
+              "read_rows": "560376",
+              "read_bytes": "5576041",
+              "memory_usage": "7708625"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-0-6-ordinal_baseline",
+              "query_duration_ms": 12,
+              "read_rows": "560376",
+              "read_bytes": "5576041",
+              "memory_usage": "7708625"
+            }
+          ],
+          "median_wall_ms": 16.1196
+        }
+      }
+    },
+    {
+      "project": "fr",
+      "title_token_hex": "225c224d69755c225f4e61747368615f5461656368616d6f6e676b616c61706977617422",
+      "title_display": "\"\\\"Miu\\\"_Natsha_Taechamongkalapiwat\"",
+      "expected": [
+        {
+          "interval_end": "2026-11-28 01:00:00",
+          "views": "1"
+        },
+        {
+          "interval_end": "2026-11-28 02:00:00",
+          "views": "1"
+        }
+      ],
+      "measurements": {
+        "pageviews": {
+          "query_ids": [
+            "ledger-1795934948862614000-1-0-pageviews",
+            "ledger-1795934948862614000-1-1-pageviews",
+            "ledger-1795934948862614000-1-2-pageviews",
+            "ledger-1795934948862614000-1-3-pageviews",
+            "ledger-1795934948862614000-1-4-pageviews",
+            "ledger-1795934948862614000-1-5-pageviews",
+            "ledger-1795934948862614000-1-6-pageviews"
+          ],
+          "wall_ms": [
+            18.0573,
+            6.775,
+            30.2615,
+            6.0396,
+            5.4183,
+            7.2374,
+            6.6636
+          ],
+          "explain_indexes": "Output: toString(interval_end), toString(views)\n\nSorting (Sorting for ORDER BY)\n\u2502  Sort description: toString(interval_end) ASC\n\u2514\u2500\u2500ReadFromMergeTree (ledger_ci_1795934948862614000.pageviews)\n      Read type: Default\n      Parts: 3 | Granules: 3\n      Output: toString(interval_end), toString(views)\n      Prewhere filter\n      Prewhere filter column:  project = \\'fr\\' AND page_title_token = \\'\"\\\\\\\\\"Miu\\\\\\\\\"_Natsha_Taechamongkalapiwat\"\\'\n      Indexes:\n        Min-Max\n          Condition: true\n          Parts: 3/3\n          Granules: 70/70\n        Partition\n          Condition: true\n          Parts: 3/3\n          Granules: 70/70\n        PrimaryKey\n          Keys:\n            project\n            page_title_token\n          Condition: and((page_title_token in [\\'\"\\\\\\\\\"Miu\\\\\\\\\"_Natsha_Taechamongkalapiwat\"\\', \\'\"\\\\\\\\\"Miu\\\\\\\\\"_Natsha_Taechamongkalapiwat\"\\']), (project in [\\'fr\\', \\'fr\\']))\n          Parts: 3/3\n          Granules: 3/70\n          Search Algorithm: binary search\n        Ranges: 3\n",
+          "query_log": [
+            {
+              "query_id": "ledger-1795934948862614000-1-0-pageviews",
+              "query_duration_ms": 4,
+              "read_rows": "24576",
+              "read_bytes": "512404",
+              "memory_usage": "7584801"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-1-1-pageviews",
+              "query_duration_ms": 4,
+              "read_rows": "24576",
+              "read_bytes": "512404",
+              "memory_usage": "7584865"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-1-2-pageviews",
+              "query_duration_ms": 5,
+              "read_rows": "24576",
+              "read_bytes": "512404",
+              "memory_usage": "7584801"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-1-3-pageviews",
+              "query_duration_ms": 4,
+              "read_rows": "24576",
+              "read_bytes": "512404",
+              "memory_usage": "7584865"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-1-4-pageviews",
+              "query_duration_ms": 4,
+              "read_rows": "24576",
+              "read_bytes": "512404",
+              "memory_usage": "7584865"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-1-5-pageviews",
+              "query_duration_ms": 5,
+              "read_rows": "24576",
+              "read_bytes": "512404",
+              "memory_usage": "7584801"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-1-6-pageviews",
+              "query_duration_ms": 5,
+              "read_rows": "24576",
+              "read_bytes": "512404",
+              "memory_usage": "7584801"
+            }
+          ],
+          "median_wall_ms": 6.775
+        },
+        "ordinal_baseline": {
+          "query_ids": [
+            "ledger-1795934948862614000-1-0-ordinal_baseline",
+            "ledger-1795934948862614000-1-1-ordinal_baseline",
+            "ledger-1795934948862614000-1-2-ordinal_baseline",
+            "ledger-1795934948862614000-1-3-ordinal_baseline",
+            "ledger-1795934948862614000-1-4-ordinal_baseline",
+            "ledger-1795934948862614000-1-5-ordinal_baseline",
+            "ledger-1795934948862614000-1-6-ordinal_baseline"
+          ],
+          "wall_ms": [
+            17.2053,
+            37.7459,
+            15.5896,
+            39.1664,
+            15.3897,
+            36.4849,
+            31.3049
+          ],
+          "explain_indexes": "Output: toString(interval_end), toString(views)\n\nSorting (Sorting for ORDER BY)\n\u2502  Sort description: toString(interval_end) ASC\n\u2514\u2500\u2500ReadFromMergeTree (ledger_ci_1795934948862614000.ordinal_baseline)\n      Read type: Default\n      Parts: 3 | Granules: 70\n      Output: toString(interval_end), toString(views)\n      Prewhere filter\n      Prewhere filter column:  page_title_token = \\'\"\\\\\\\\\"Miu\\\\\\\\\"_Natsha_Taechamongkalapiwat\"\\' AND project = \\'fr\\'\n      Indexes:\n        Min-Max\n          Condition: true\n          Parts: 3/3\n          Granules: 70/70\n        Partition\n          Condition: true\n          Parts: 3/3\n          Granules: 70/70\n        PrimaryKey\n          Condition: true\n          Parts: 3/3\n          Granules: 70/70\n        Ranges: 3\n",
+          "query_log": [
+            {
+              "query_id": "ledger-1795934948862614000-1-0-ordinal_baseline",
+              "query_duration_ms": 15,
+              "read_rows": "560376",
+              "read_bytes": "6076888",
+              "memory_usage": "7721369"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-1-1-ordinal_baseline",
+              "query_duration_ms": 14,
+              "read_rows": "560376",
+              "read_bytes": "6076888",
+              "memory_usage": "7721369"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-1-2-ordinal_baseline",
+              "query_duration_ms": 14,
+              "read_rows": "560376",
+              "read_bytes": "6076888",
+              "memory_usage": "7721369"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-1-3-ordinal_baseline",
+              "query_duration_ms": 14,
+              "read_rows": "560376",
+              "read_bytes": "6076888",
+              "memory_usage": "7721369"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-1-4-ordinal_baseline",
+              "query_duration_ms": 14,
+              "read_rows": "560376",
+              "read_bytes": "6076888",
+              "memory_usage": "7721369"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-1-5-ordinal_baseline",
+              "query_duration_ms": 17,
+              "read_rows": "560376",
+              "read_bytes": "6076888",
+              "memory_usage": "7721369"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-1-6-ordinal_baseline",
+              "query_duration_ms": 16,
+              "read_rows": "560376",
+              "read_bytes": "6076888",
+              "memory_usage": "7721369"
+            }
+          ],
+          "median_wall_ms": 31.3049
+        }
+      }
+    },
+    {
+      "project": "fr",
+      "title_token_hex": "274162645f61722d526127c5ab665f69626e5f54c4816a5f616c2d2741726966c4ab6e5f616c2d4d756ec48177c4ab",
+      "title_display": "'Abd_ar-Ra'\u016bf_ibn_T\u0101j_al-'Arif\u012bn_al-Mun\u0101w\u012b",
+      "expected": [
+        {
+          "interval_end": "2026-11-28 02:00:00",
+          "views": "3"
+        }
+      ],
+      "measurements": {
+        "pageviews": {
+          "query_ids": [
+            "ledger-1795934948862614000-2-0-pageviews",
+            "ledger-1795934948862614000-2-1-pageviews",
+            "ledger-1795934948862614000-2-2-pageviews",
+            "ledger-1795934948862614000-2-3-pageviews",
+            "ledger-1795934948862614000-2-4-pageviews",
+            "ledger-1795934948862614000-2-5-pageviews",
+            "ledger-1795934948862614000-2-6-pageviews"
+          ],
+          "wall_ms": [
+            6.8584,
+            27.0778,
+            30.0235,
+            5.9242,
+            29.7142,
+            22.2444,
+            32.3482
+          ],
+          "explain_indexes": "Output: toString(interval_end), toString(views)\n\nSorting (Sorting for ORDER BY)\n\u2502  Sort description: toString(interval_end) ASC\n\u2514\u2500\u2500ReadFromMergeTree (ledger_ci_1795934948862614000.pageviews)\n      Read type: Default\n      Parts: 3 | Granules: 3\n      Output: toString(interval_end), toString(views)\n      Prewhere filter\n      Prewhere filter column:  project = \\'fr\\' AND page_title_token = \\'\\\\\\'Abd_ar-Ra\\\\\\'\u016bf_ibn_T\u0101j_al-\\\\\\'Arif\u012bn_al-Mun\u0101w\u012b\\'\n      Indexes:\n        Min-Max\n          Condition: true\n          Parts: 3/3\n          Granules: 70/70\n        Partition\n          Condition: true\n          Parts: 3/3\n          Granules: 70/70\n        PrimaryKey\n          Keys:\n            project\n            page_title_token\n          Condition: and((page_title_token in [\\'\\\\\\'Abd_ar-Ra\\\\\\'\u016bf_ibn_T\u0101j_al-\\\\\\'Arif\u012bn_al-Mun\u0101w\u012b\\', \\'\\\\\\'Abd_ar-Ra\\\\\\'\u016bf_ibn_T\u0101j_al-\\\\\\'Arif\u012bn_al-Mun\u0101w\u012b\\']), (project in [\\'fr\\', \\'fr\\']))\n          Parts: 3/3\n          Granules: 3/70\n          Search Algorithm: binary search\n        Ranges: 3\n",
+          "query_log": [
+            {
+              "query_id": "ledger-1795934948862614000-2-0-pageviews",
+              "query_duration_ms": 5,
+              "read_rows": "24576",
+              "read_bytes": "512261",
+              "memory_usage": "7586305"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-2-1-pageviews",
+              "query_duration_ms": 5,
+              "read_rows": "24576",
+              "read_bytes": "512261",
+              "memory_usage": "7586305"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-2-2-pageviews",
+              "query_duration_ms": 5,
+              "read_rows": "24576",
+              "read_bytes": "512261",
+              "memory_usage": "7586305"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-2-3-pageviews",
+              "query_duration_ms": 4,
+              "read_rows": "24576",
+              "read_bytes": "512261",
+              "memory_usage": "7586305"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-2-4-pageviews",
+              "query_duration_ms": 4,
+              "read_rows": "24576",
+              "read_bytes": "512261",
+              "memory_usage": "7586305"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-2-5-pageviews",
+              "query_duration_ms": 4,
+              "read_rows": "24576",
+              "read_bytes": "512261",
+              "memory_usage": "7586369"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-2-6-pageviews",
+              "query_duration_ms": 4,
+              "read_rows": "24576",
+              "read_bytes": "512261",
+              "memory_usage": "7586305"
+            }
+          ],
+          "median_wall_ms": 27.0778
+        },
+        "ordinal_baseline": {
+          "query_ids": [
+            "ledger-1795934948862614000-2-0-ordinal_baseline",
+            "ledger-1795934948862614000-2-1-ordinal_baseline",
+            "ledger-1795934948862614000-2-2-ordinal_baseline",
+            "ledger-1795934948862614000-2-3-ordinal_baseline",
+            "ledger-1795934948862614000-2-4-ordinal_baseline",
+            "ledger-1795934948862614000-2-5-ordinal_baseline",
+            "ledger-1795934948862614000-2-6-ordinal_baseline"
+          ],
+          "wall_ms": [
+            14.5141,
+            14.6963,
+            39.4883,
+            17.1999,
+            38.9853,
+            13.8786,
+            14.7605
+          ],
+          "explain_indexes": "Output: toString(interval_end), toString(views)\n\nSorting (Sorting for ORDER BY)\n\u2502  Sort description: toString(interval_end) ASC\n\u2514\u2500\u2500ReadFromMergeTree (ledger_ci_1795934948862614000.ordinal_baseline)\n      Read type: Default\n      Parts: 3 | Granules: 70\n      Output: toString(interval_end), toString(views)\n      Prewhere filter\n      Prewhere filter column:  page_title_token = \\'\\\\\\'Abd_ar-Ra\\\\\\'\u016bf_ibn_T\u0101j_al-\\\\\\'Arif\u012bn_al-Mun\u0101w\u012b\\' AND project = \\'fr\\'\n      Indexes:\n        Min-Max\n          Condition: true\n          Parts: 3/3\n          Granules: 70/70\n        Partition\n          Condition: true\n          Parts: 3/3\n          Granules: 70/70\n        PrimaryKey\n          Condition: true\n          Parts: 3/3\n          Granules: 70/70\n        Ranges: 3\n",
+          "query_log": [
+            {
+              "query_id": "ledger-1795934948862614000-2-0-ordinal_baseline",
+              "query_duration_ms": 12,
+              "read_rows": "560376",
+              "read_bytes": "5740569",
+              "memory_usage": "7585345"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-2-1-ordinal_baseline",
+              "query_duration_ms": 12,
+              "read_rows": "560376",
+              "read_bytes": "5740569",
+              "memory_usage": "7585345"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-2-2-ordinal_baseline",
+              "query_duration_ms": 13,
+              "read_rows": "560376",
+              "read_bytes": "5740569",
+              "memory_usage": "7585345"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-2-3-ordinal_baseline",
+              "query_duration_ms": 14,
+              "read_rows": "560376",
+              "read_bytes": "5740569",
+              "memory_usage": "7585345"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-2-4-ordinal_baseline",
+              "query_duration_ms": 13,
+              "read_rows": "560376",
+              "read_bytes": "5740569",
+              "memory_usage": "7585345"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-2-5-ordinal_baseline",
+              "query_duration_ms": 12,
+              "read_rows": "560376",
+              "read_bytes": "5740569",
+              "memory_usage": "7585345"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-2-6-ordinal_baseline",
+              "query_duration_ms": 13,
+              "read_rows": "560376",
+              "read_bytes": "5740569",
+              "memory_usage": "7585409"
+            }
+          ],
+          "median_wall_ms": 14.7605
+        }
+      }
+    },
+    {
+      "project": "fr",
+      "title_token_hex": "2831295f43c3a972c3a873",
+      "title_display": "(1)_C\u00e9r\u00e8s",
+      "expected": [
+        {
+          "interval_end": "2026-11-28 01:00:00",
+          "views": "3"
+        }
+      ],
+      "measurements": {
+        "pageviews": {
+          "query_ids": [
+            "ledger-1795934948862614000-3-0-pageviews",
+            "ledger-1795934948862614000-3-1-pageviews",
+            "ledger-1795934948862614000-3-2-pageviews",
+            "ledger-1795934948862614000-3-3-pageviews",
+            "ledger-1795934948862614000-3-4-pageviews",
+            "ledger-1795934948862614000-3-5-pageviews",
+            "ledger-1795934948862614000-3-6-pageviews"
+          ],
+          "wall_ms": [
+            7.1861,
+            21.8742,
+            5.7452,
+            6.9419,
+            10.6453,
+            21.0232,
+            6.1751
+          ],
+          "explain_indexes": "Output: toString(interval_end), toString(views)\n\nSorting (Sorting for ORDER BY)\n\u2502  Sort description: toString(interval_end) ASC\n\u2514\u2500\u2500ReadFromMergeTree (ledger_ci_1795934948862614000.pageviews)\n      Read type: Default\n      Parts: 3 | Granules: 3\n      Output: toString(interval_end), toString(views)\n      Prewhere filter\n      Prewhere filter column:  project = \\'fr\\' AND page_title_token = \\'(1)_C\u00e9r\u00e8s\\'\n      Indexes:\n        Min-Max\n          Condition: true\n          Parts: 3/3\n          Granules: 70/70\n        Partition\n          Condition: true\n          Parts: 3/3\n          Granules: 70/70\n        PrimaryKey\n          Keys:\n            project\n            page_title_token\n          Condition: and((page_title_token in [\\'(1)_C\u00e9r\u00e8s\\', \\'(1)_C\u00e9r\u00e8s\\']), (project in [\\'fr\\', \\'fr\\']))\n          Parts: 3/3\n          Granules: 3/70\n          Search Algorithm: binary search\n        Ranges: 3\n",
+          "query_log": [
+            {
+              "query_id": "ledger-1795934948862614000-3-0-pageviews",
+              "query_duration_ms": 5,
+              "read_rows": "24576",
+              "read_bytes": "512378",
+              "memory_usage": "7581793"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-3-1-pageviews",
+              "query_duration_ms": 4,
+              "read_rows": "24576",
+              "read_bytes": "512378",
+              "memory_usage": "7581793"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-3-2-pageviews",
+              "query_duration_ms": 4,
+              "read_rows": "24576",
+              "read_bytes": "512378",
+              "memory_usage": "7581793"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-3-3-pageviews",
+              "query_duration_ms": 5,
+              "read_rows": "24576",
+              "read_bytes": "512378",
+              "memory_usage": "7581793"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-3-4-pageviews",
+              "query_duration_ms": 6,
+              "read_rows": "24576",
+              "read_bytes": "512378",
+              "memory_usage": "7581793"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-3-5-pageviews",
+              "query_duration_ms": 5,
+              "read_rows": "24576",
+              "read_bytes": "512378",
+              "memory_usage": "7581793"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-3-6-pageviews",
+              "query_duration_ms": 4,
+              "read_rows": "24576",
+              "read_bytes": "512378",
+              "memory_usage": "7581793"
+            }
+          ],
+          "median_wall_ms": 7.1861
+        },
+        "ordinal_baseline": {
+          "query_ids": [
+            "ledger-1795934948862614000-3-0-ordinal_baseline",
+            "ledger-1795934948862614000-3-1-ordinal_baseline",
+            "ledger-1795934948862614000-3-2-ordinal_baseline",
+            "ledger-1795934948862614000-3-3-ordinal_baseline",
+            "ledger-1795934948862614000-3-4-ordinal_baseline",
+            "ledger-1795934948862614000-3-5-ordinal_baseline",
+            "ledger-1795934948862614000-3-6-ordinal_baseline"
+          ],
+          "wall_ms": [
+            38.1937,
+            28.6586,
+            16.1894,
+            19.4795,
+            21.8463,
+            35.9875,
+            34.0774
+          ],
+          "explain_indexes": "Output: toString(interval_end), toString(views)\n\nSorting (Sorting for ORDER BY)\n\u2502  Sort description: toString(interval_end) ASC\n\u2514\u2500\u2500ReadFromMergeTree (ledger_ci_1795934948862614000.ordinal_baseline)\n      Read type: Default\n      Parts: 3 | Granules: 70\n      Output: toString(interval_end), toString(views)\n      Prewhere filter\n      Prewhere filter column:  page_title_token = \\'(1)_C\u00e9r\u00e8s\\' AND project = \\'fr\\'\n      Indexes:\n        Min-Max\n          Condition: true\n          Parts: 3/3\n          Granules: 70/70\n        Partition\n          Condition: true\n          Parts: 3/3\n          Granules: 70/70\n        PrimaryKey\n          Condition: true\n          Parts: 3/3\n          Granules: 70/70\n        Ranges: 3\n",
+          "query_log": [
+            {
+              "query_id": "ledger-1795934948862614000-3-0-ordinal_baseline",
+              "query_duration_ms": 16,
+              "read_rows": "560376",
+              "read_bytes": "6076924",
+              "memory_usage": "7718985"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-3-1-ordinal_baseline",
+              "query_duration_ms": 13,
+              "read_rows": "560376",
+              "read_bytes": "6076924",
+              "memory_usage": "7718985"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-3-2-ordinal_baseline",
+              "query_duration_ms": 14,
+              "read_rows": "560376",
+              "read_bytes": "6076924",
+              "memory_usage": "7718985"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-3-3-ordinal_baseline",
+              "query_duration_ms": 17,
+              "read_rows": "560376",
+              "read_bytes": "6076924",
+              "memory_usage": "7718985"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-3-4-ordinal_baseline",
+              "query_duration_ms": 19,
+              "read_rows": "560376",
+              "read_bytes": "6076924",
+              "memory_usage": "7718985"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-3-5-ordinal_baseline",
+              "query_duration_ms": 14,
+              "read_rows": "560376",
+              "read_bytes": "6076924",
+              "memory_usage": "7718985"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-3-6-ordinal_baseline",
+              "query_duration_ms": 14,
+              "read_rows": "560376",
+              "read_bytes": "6076924",
+              "memory_usage": "7718985"
+            }
+          ],
+          "median_wall_ms": 28.6586
+        }
+      }
+    },
+    {
+      "project": "fr",
+      "title_token_hex": "283133333235295f56616cc3a97269656e61746166",
+      "title_display": "(13325)_Val\u00e9rienataf",
+      "expected": [
+        {
+          "interval_end": "2026-11-28 00:00:00",
+          "views": "1"
+        }
+      ],
+      "measurements": {
+        "pageviews": {
+          "query_ids": [
+            "ledger-1795934948862614000-4-0-pageviews",
+            "ledger-1795934948862614000-4-1-pageviews",
+            "ledger-1795934948862614000-4-2-pageviews",
+            "ledger-1795934948862614000-4-3-pageviews",
+            "ledger-1795934948862614000-4-4-pageviews",
+            "ledger-1795934948862614000-4-5-pageviews",
+            "ledger-1795934948862614000-4-6-pageviews"
+          ],
+          "wall_ms": [
+            6.1853,
+            21.2379,
+            6.0225,
+            25.8437,
+            6.3343,
+            22.2498,
+            6.8752
+          ],
+          "explain_indexes": "Output: toString(interval_end), toString(views)\n\nSorting (Sorting for ORDER BY)\n\u2502  Sort description: toString(interval_end) ASC\n\u2514\u2500\u2500ReadFromMergeTree (ledger_ci_1795934948862614000.pageviews)\n      Read type: Default\n      Parts: 3 | Granules: 3\n      Output: toString(interval_end), toString(views)\n      Prewhere filter\n      Prewhere filter column:  project = \\'fr\\' AND page_title_token = \\'(13325)_Val\u00e9rienataf\\'\n      Indexes:\n        Min-Max\n          Condition: true\n          Parts: 3/3\n          Granules: 70/70\n        Partition\n          Condition: true\n          Parts: 3/3\n          Granules: 70/70\n        PrimaryKey\n          Keys:\n            project\n            page_title_token\n          Condition: and((page_title_token in [\\'(13325)_Val\u00e9rienataf\\', \\'(13325)_Val\u00e9rienataf\\']), (project in [\\'fr\\', \\'fr\\']))\n          Parts: 3/3\n          Granules: 3/70\n          Search Algorithm: binary search\n        Ranges: 3\n",
+          "query_log": [
+            {
+              "query_id": "ledger-1795934948862614000-4-0-pageviews",
+              "query_duration_ms": 4,
+              "read_rows": "24576",
+              "read_bytes": "512430",
+              "memory_usage": "7582737"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-4-1-pageviews",
+              "query_duration_ms": 4,
+              "read_rows": "24576",
+              "read_bytes": "512430",
+              "memory_usage": "7582801"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-4-2-pageviews",
+              "query_duration_ms": 4,
+              "read_rows": "24576",
+              "read_bytes": "512430",
+              "memory_usage": "7582737"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-4-3-pageviews",
+              "query_duration_ms": 5,
+              "read_rows": "24576",
+              "read_bytes": "512430",
+              "memory_usage": "7582801"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-4-4-pageviews",
+              "query_duration_ms": 4,
+              "read_rows": "24576",
+              "read_bytes": "512430",
+              "memory_usage": "7582737"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-4-5-pageviews",
+              "query_duration_ms": 4,
+              "read_rows": "24576",
+              "read_bytes": "512430",
+              "memory_usage": "7582737"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-4-6-pageviews",
+              "query_duration_ms": 5,
+              "read_rows": "24576",
+              "read_bytes": "512430",
+              "memory_usage": "7582737"
+            }
+          ],
+          "median_wall_ms": 6.8752
+        },
+        "ordinal_baseline": {
+          "query_ids": [
+            "ledger-1795934948862614000-4-0-ordinal_baseline",
+            "ledger-1795934948862614000-4-1-ordinal_baseline",
+            "ledger-1795934948862614000-4-2-ordinal_baseline",
+            "ledger-1795934948862614000-4-3-ordinal_baseline",
+            "ledger-1795934948862614000-4-4-ordinal_baseline",
+            "ledger-1795934948862614000-4-5-ordinal_baseline",
+            "ledger-1795934948862614000-4-6-ordinal_baseline"
+          ],
+          "wall_ms": [
+            15.8605,
+            31.813,
+            15.3293,
+            15.0998,
+            14.5468,
+            33.0946,
+            14.5204
+          ],
+          "explain_indexes": "Output: toString(interval_end), toString(views)\n\nSorting (Sorting for ORDER BY)\n\u2502  Sort description: toString(interval_end) ASC\n\u2514\u2500\u2500ReadFromMergeTree (ledger_ci_1795934948862614000.ordinal_baseline)\n      Read type: Default\n      Parts: 3 | Granules: 70\n      Output: toString(interval_end), toString(views)\n      Prewhere filter\n      Prewhere filter column:  page_title_token = \\'(13325)_Val\u00e9rienataf\\' AND project = \\'fr\\'\n      Indexes:\n        Min-Max\n          Condition: true\n          Parts: 3/3\n          Granules: 70/70\n        Partition\n          Condition: true\n          Parts: 3/3\n          Granules: 70/70\n        PrimaryKey\n          Condition: true\n          Parts: 3/3\n          Granules: 70/70\n        Ranges: 3\n",
+          "query_log": [
+            {
+              "query_id": "ledger-1795934948862614000-4-0-ordinal_baseline",
+              "query_duration_ms": 14,
+              "read_rows": "560376",
+              "read_bytes": "5576161",
+              "memory_usage": "7707729"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-4-1-ordinal_baseline",
+              "query_duration_ms": 13,
+              "read_rows": "560376",
+              "read_bytes": "5576161",
+              "memory_usage": "7707729"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-4-2-ordinal_baseline",
+              "query_duration_ms": 13,
+              "read_rows": "560376",
+              "read_bytes": "5576161",
+              "memory_usage": "7707729"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-4-3-ordinal_baseline",
+              "query_duration_ms": 13,
+              "read_rows": "560376",
+              "read_bytes": "5576161",
+              "memory_usage": "7707729"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-4-4-ordinal_baseline",
+              "query_duration_ms": 13,
+              "read_rows": "560376",
+              "read_bytes": "5576161",
+              "memory_usage": "7707729"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-4-5-ordinal_baseline",
+              "query_duration_ms": 13,
+              "read_rows": "560376",
+              "read_bytes": "5576161",
+              "memory_usage": "7707729"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-4-6-ordinal_baseline",
+              "query_duration_ms": 12,
+              "read_rows": "560376",
+              "read_bytes": "5576161",
+              "memory_usage": "7707729"
+            }
+          ],
+          "median_wall_ms": 15.3293
+        }
+      }
+    },
+    {
+      "project": "fr",
+      "title_token_hex": "57696b6970c3a96469613a4163637565696c5f7072696e636970616c",
+      "title_display": "Wikip\u00e9dia:Accueil_principal",
+      "expected": [
+        {
+          "interval_end": "2026-11-28 00:00:00",
+          "views": "7698"
+        },
+        {
+          "interval_end": "2026-11-28 01:00:00",
+          "views": "7147"
+        },
+        {
+          "interval_end": "2026-11-28 02:00:00",
+          "views": "6194"
+        }
+      ],
+      "measurements": {
+        "pageviews": {
+          "query_ids": [
+            "ledger-1795934948862614000-5-0-pageviews",
+            "ledger-1795934948862614000-5-1-pageviews",
+            "ledger-1795934948862614000-5-2-pageviews",
+            "ledger-1795934948862614000-5-3-pageviews",
+            "ledger-1795934948862614000-5-4-pageviews",
+            "ledger-1795934948862614000-5-5-pageviews",
+            "ledger-1795934948862614000-5-6-pageviews"
+          ],
+          "wall_ms": [
+            6.9326,
+            6.7025,
+            6.9661,
+            6.8575,
+            6.633,
+            23.0146,
+            30.682
+          ],
+          "explain_indexes": "Output: toString(interval_end), toString(views)\n\nSorting (Sorting for ORDER BY)\n\u2502  Sort description: toString(interval_end) ASC\n\u2514\u2500\u2500ReadFromMergeTree (ledger_ci_1795934948862614000.pageviews)\n      Read type: Default\n      Parts: 3 | Granules: 3\n      Output: toString(interval_end), toString(views)\n      Prewhere filter\n      Prewhere filter column:  project = \\'fr\\' AND page_title_token = \\'Wikip\u00e9dia:Accueil_principal\\'\n      Indexes:\n        Min-Max\n          Condition: true\n          Parts: 3/3\n          Granules: 70/70\n        Partition\n          Condition: true\n          Parts: 3/3\n          Granules: 70/70\n        PrimaryKey\n          Keys:\n            project\n            page_title_token\n          Condition: and((page_title_token in [\\'Wikip\u00e9dia:Accueil_principal\\', \\'Wikip\u00e9dia:Accueil_principal\\']), (project in [\\'fr\\', \\'fr\\']))\n          Parts: 3/3\n          Granules: 3/70\n          Search Algorithm: binary search\n        Ranges: 3\n",
+          "query_log": [
+            {
+              "query_id": "ledger-1795934948862614000-5-0-pageviews",
+              "query_duration_ms": 5,
+              "read_rows": "24576",
+              "read_bytes": "740560",
+              "memory_usage": "7584345"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-5-1-pageviews",
+              "query_duration_ms": 5,
+              "read_rows": "24576",
+              "read_bytes": "740560",
+              "memory_usage": "7584345"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-5-2-pageviews",
+              "query_duration_ms": 5,
+              "read_rows": "24576",
+              "read_bytes": "740560",
+              "memory_usage": "7584345"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-5-3-pageviews",
+              "query_duration_ms": 5,
+              "read_rows": "24576",
+              "read_bytes": "740560",
+              "memory_usage": "7584345"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-5-4-pageviews",
+              "query_duration_ms": 5,
+              "read_rows": "24576",
+              "read_bytes": "740560",
+              "memory_usage": "7584345"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-5-5-pageviews",
+              "query_duration_ms": 5,
+              "read_rows": "24576",
+              "read_bytes": "740560",
+              "memory_usage": "7584345"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-5-6-pageviews",
+              "query_duration_ms": 5,
+              "read_rows": "24576",
+              "read_bytes": "740560",
+              "memory_usage": "7584345"
+            }
+          ],
+          "median_wall_ms": 6.9326
+        },
+        "ordinal_baseline": {
+          "query_ids": [
+            "ledger-1795934948862614000-5-0-ordinal_baseline",
+            "ledger-1795934948862614000-5-1-ordinal_baseline",
+            "ledger-1795934948862614000-5-2-ordinal_baseline",
+            "ledger-1795934948862614000-5-3-ordinal_baseline",
+            "ledger-1795934948862614000-5-4-ordinal_baseline",
+            "ledger-1795934948862614000-5-5-ordinal_baseline",
+            "ledger-1795934948862614000-5-6-ordinal_baseline"
+          ],
+          "wall_ms": [
+            16.3118,
+            40.3135,
+            32.7494,
+            16.0088,
+            15.5996,
+            29.7416,
+            15.2319
+          ],
+          "explain_indexes": "Output: toString(interval_end), toString(views)\n\nSorting (Sorting for ORDER BY)\n\u2502  Sort description: toString(interval_end) ASC\n\u2514\u2500\u2500ReadFromMergeTree (ledger_ci_1795934948862614000.ordinal_baseline)\n      Read type: Default\n      Parts: 3 | Granules: 70\n      Output: toString(interval_end), toString(views)\n      Prewhere filter\n      Prewhere filter column:  page_title_token = \\'Wikip\u00e9dia:Accueil_principal\\' AND project = \\'fr\\'\n      Indexes:\n        Min-Max\n          Condition: true\n          Parts: 3/3\n          Granules: 70/70\n        Partition\n          Condition: true\n          Parts: 3/3\n          Granules: 70/70\n        PrimaryKey\n          Condition: true\n          Parts: 3/3\n          Granules: 70/70\n        Ranges: 3\n",
+          "query_log": [
+            {
+              "query_id": "ledger-1795934948862614000-5-0-ordinal_baseline",
+              "query_duration_ms": 14,
+              "read_rows": "560376",
+              "read_bytes": "5904753",
+              "memory_usage": "7583705"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-5-1-ordinal_baseline",
+              "query_duration_ms": 14,
+              "read_rows": "560376",
+              "read_bytes": "5904753",
+              "memory_usage": "7583705"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-5-2-ordinal_baseline",
+              "query_duration_ms": 15,
+              "read_rows": "560376",
+              "read_bytes": "5904753",
+              "memory_usage": "7583705"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-5-3-ordinal_baseline",
+              "query_duration_ms": 14,
+              "read_rows": "560376",
+              "read_bytes": "5904753",
+              "memory_usage": "7583705"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-5-4-ordinal_baseline",
+              "query_duration_ms": 14,
+              "read_rows": "560376",
+              "read_bytes": "5904753",
+              "memory_usage": "7583705"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-5-5-ordinal_baseline",
+              "query_duration_ms": 13,
+              "read_rows": "560376",
+              "read_bytes": "5904753",
+              "memory_usage": "7583705"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-5-6-ordinal_baseline",
+              "query_duration_ms": 13,
+              "read_rows": "560376",
+              "read_bytes": "5904753",
+              "memory_usage": "7583705"
+            }
+          ],
+          "median_wall_ms": 16.3118
+        }
+      }
+    },
+    {
+      "project": "fr",
+      "title_token_hex": "5f5f6c65646765725f616273656e745f666978747572655f5f",
+      "title_display": "__ledger_absent_fixture__",
+      "expected": [],
+      "measurements": {
+        "pageviews": {
+          "query_ids": [
+            "ledger-1795934948862614000-6-0-pageviews",
+            "ledger-1795934948862614000-6-1-pageviews",
+            "ledger-1795934948862614000-6-2-pageviews",
+            "ledger-1795934948862614000-6-3-pageviews",
+            "ledger-1795934948862614000-6-4-pageviews",
+            "ledger-1795934948862614000-6-5-pageviews",
+            "ledger-1795934948862614000-6-6-pageviews"
+          ],
+          "wall_ms": [
+            5.4686,
+            6.2556,
+            5.7084,
+            5.3766,
+            29.1973,
+            28.7671,
+            6.0936
+          ],
+          "explain_indexes": "Output: toString(interval_end), toString(views)\n\nSorting (Sorting for ORDER BY)\n\u2502  Sort description: toString(interval_end) ASC\n\u2514\u2500\u2500ReadFromMergeTree (ledger_ci_1795934948862614000.pageviews)\n      Read type: Default\n      Parts: 3 | Granules: 3\n      Output: toString(interval_end), toString(views)\n      Prewhere filter\n      Prewhere filter column:  project = \\'fr\\' AND page_title_token = \\'__ledger_absent_fixture__\\'\n      Indexes:\n        Min-Max\n          Condition: true\n          Parts: 3/3\n          Granules: 70/70\n        Partition\n          Condition: true\n          Parts: 3/3\n          Granules: 70/70\n        PrimaryKey\n          Keys:\n            project\n            page_title_token\n          Condition: and((page_title_token in [\\'__ledger_absent_fixture__\\', \\'__ledger_absent_fixture__\\']), (project in [\\'fr\\', \\'fr\\']))\n          Parts: 3/3\n          Granules: 3/70\n          Search Algorithm: binary search\n        Ranges: 3\n",
+          "query_log": [
+            {
+              "query_id": "ledger-1795934948862614000-6-0-pageviews",
+              "query_duration_ms": 3,
+              "read_rows": "24576",
+              "read_bytes": "559067",
+              "memory_usage": "6536322"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-6-1-pageviews",
+              "query_duration_ms": 4,
+              "read_rows": "24576",
+              "read_bytes": "559067",
+              "memory_usage": "6536322"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-6-2-pageviews",
+              "query_duration_ms": 4,
+              "read_rows": "24576",
+              "read_bytes": "559067",
+              "memory_usage": "6536322"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-6-3-pageviews",
+              "query_duration_ms": 3,
+              "read_rows": "24576",
+              "read_bytes": "559067",
+              "memory_usage": "6536322"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-6-4-pageviews",
+              "query_duration_ms": 5,
+              "read_rows": "24576",
+              "read_bytes": "559067",
+              "memory_usage": "6536322"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-6-5-pageviews",
+              "query_duration_ms": 4,
+              "read_rows": "24576",
+              "read_bytes": "559067",
+              "memory_usage": "6536322"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-6-6-pageviews",
+              "query_duration_ms": 4,
+              "read_rows": "24576",
+              "read_bytes": "559067",
+              "memory_usage": "6536322"
+            }
+          ],
+          "median_wall_ms": 6.0936
+        },
+        "ordinal_baseline": {
+          "query_ids": [
+            "ledger-1795934948862614000-6-0-ordinal_baseline",
+            "ledger-1795934948862614000-6-1-ordinal_baseline",
+            "ledger-1795934948862614000-6-2-ordinal_baseline",
+            "ledger-1795934948862614000-6-3-ordinal_baseline",
+            "ledger-1795934948862614000-6-4-ordinal_baseline",
+            "ledger-1795934948862614000-6-5-ordinal_baseline",
+            "ledger-1795934948862614000-6-6-ordinal_baseline"
+          ],
+          "wall_ms": [
+            14.5507,
+            13.9665,
+            14.0383,
+            16.0587,
+            15.4185,
+            15.6519,
+            16.7816
+          ],
+          "explain_indexes": "Output: toString(interval_end), toString(views)\n\nSorting (Sorting for ORDER BY)\n\u2502  Sort description: toString(interval_end) ASC\n\u2514\u2500\u2500ReadFromMergeTree (ledger_ci_1795934948862614000.ordinal_baseline)\n      Read type: Default\n      Parts: 3 | Granules: 70\n      Output: toString(interval_end), toString(views)\n      Prewhere filter\n      Prewhere filter column:  page_title_token = \\'__ledger_absent_fixture__\\' AND project = \\'fr\\'\n      Indexes:\n        Min-Max\n          Condition: true\n          Parts: 3/3\n          Granules: 70/70\n        Partition\n          Condition: true\n          Parts: 3/3\n          Granules: 70/70\n        PrimaryKey\n          Condition: true\n          Parts: 3/3\n          Granules: 70/70\n        Ranges: 3\n",
+          "query_log": [
+            {
+              "query_id": "ledger-1795934948862614000-6-0-ordinal_baseline",
+              "query_duration_ms": 12,
+              "read_rows": "560376",
+              "read_bytes": "5740545",
+              "memory_usage": "6535826"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-6-1-ordinal_baseline",
+              "query_duration_ms": 12,
+              "read_rows": "560376",
+              "read_bytes": "5740545",
+              "memory_usage": "6535826"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-6-2-ordinal_baseline",
+              "query_duration_ms": 12,
+              "read_rows": "560376",
+              "read_bytes": "5740545",
+              "memory_usage": "6535826"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-6-3-ordinal_baseline",
+              "query_duration_ms": 14,
+              "read_rows": "560376",
+              "read_bytes": "5740545",
+              "memory_usage": "6535826"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-6-4-ordinal_baseline",
+              "query_duration_ms": 13,
+              "read_rows": "560376",
+              "read_bytes": "5740545",
+              "memory_usage": "6535826"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-6-5-ordinal_baseline",
+              "query_duration_ms": 14,
+              "read_rows": "560376",
+              "read_bytes": "5740545",
+              "memory_usage": "6535826"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-6-6-ordinal_baseline",
+              "query_duration_ms": 15,
+              "read_rows": "560376",
+              "read_bytes": "5740545",
+              "memory_usage": "6535826"
+            }
+          ],
+          "median_wall_ms": 15.4185
+        }
+      }
+    },
+    {
+      "project": "fr.m",
+      "title_token_hex": "57696b6970c3a96469613a4163637565696c5f7072696e636970616c",
+      "title_display": "Wikip\u00e9dia:Accueil_principal",
+      "expected": [
+        {
+          "interval_end": "2026-11-28 00:00:00",
+          "views": "6381"
+        },
+        {
+          "interval_end": "2026-11-28 01:00:00",
+          "views": "4125"
+        },
+        {
+          "interval_end": "2026-11-28 02:00:00",
+          "views": "3007"
+        }
+      ],
+      "measurements": {
+        "pageviews": {
+          "query_ids": [
+            "ledger-1795934948862614000-7-0-pageviews",
+            "ledger-1795934948862614000-7-1-pageviews",
+            "ledger-1795934948862614000-7-2-pageviews",
+            "ledger-1795934948862614000-7-3-pageviews",
+            "ledger-1795934948862614000-7-4-pageviews",
+            "ledger-1795934948862614000-7-5-pageviews",
+            "ledger-1795934948862614000-7-6-pageviews"
+          ],
+          "wall_ms": [
+            6.8083,
+            6.5904,
+            24.8295,
+            20.5567,
+            6.8442,
+            28.6928,
+            6.8763
+          ],
+          "explain_indexes": "Output: toString(interval_end), toString(views)\n\nSorting (Sorting for ORDER BY)\n\u2502  Sort description: toString(interval_end) ASC\n\u2514\u2500\u2500ReadFromMergeTree (ledger_ci_1795934948862614000.pageviews)\n      Read type: Default\n      Parts: 3 | Granules: 3\n      Output: toString(interval_end), toString(views)\n      Prewhere filter\n      Prewhere filter column:  project = \\'fr.m\\' AND page_title_token = \\'Wikip\u00e9dia:Accueil_principal\\'\n      Indexes:\n        Min-Max\n          Condition: true\n          Parts: 3/3\n          Granules: 70/70\n        Partition\n          Condition: true\n          Parts: 3/3\n          Granules: 70/70\n        PrimaryKey\n          Keys:\n            project\n            page_title_token\n          Condition: and((page_title_token in [\\'Wikip\u00e9dia:Accueil_principal\\', \\'Wikip\u00e9dia:Accueil_principal\\']), (project in [\\'fr.m\\', \\'fr.m\\']))\n          Parts: 3/3\n          Granules: 3/70\n          Search Algorithm: binary search\n        Ranges: 3\n",
+          "query_log": [
+            {
+              "query_id": "ledger-1795934948862614000-7-0-pageviews",
+              "query_duration_ms": 5,
+              "read_rows": "23087",
+              "read_bytes": "707841",
+              "memory_usage": "7584393"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-7-1-pageviews",
+              "query_duration_ms": 5,
+              "read_rows": "23087",
+              "read_bytes": "707841",
+              "memory_usage": "7584393"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-7-2-pageviews",
+              "query_duration_ms": 4,
+              "read_rows": "23087",
+              "read_bytes": "707841",
+              "memory_usage": "7584457"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-7-3-pageviews",
+              "query_duration_ms": 6,
+              "read_rows": "23087",
+              "read_bytes": "707841",
+              "memory_usage": "7584393"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-7-4-pageviews",
+              "query_duration_ms": 5,
+              "read_rows": "23087",
+              "read_bytes": "707841",
+              "memory_usage": "7584393"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-7-5-pageviews",
+              "query_duration_ms": 5,
+              "read_rows": "23087",
+              "read_bytes": "707841",
+              "memory_usage": "7584393"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-7-6-pageviews",
+              "query_duration_ms": 5,
+              "read_rows": "23087",
+              "read_bytes": "707841",
+              "memory_usage": "7584393"
+            }
+          ],
+          "median_wall_ms": 6.8763
+        },
+        "ordinal_baseline": {
+          "query_ids": [
+            "ledger-1795934948862614000-7-0-ordinal_baseline",
+            "ledger-1795934948862614000-7-1-ordinal_baseline",
+            "ledger-1795934948862614000-7-2-ordinal_baseline",
+            "ledger-1795934948862614000-7-3-ordinal_baseline",
+            "ledger-1795934948862614000-7-4-ordinal_baseline",
+            "ledger-1795934948862614000-7-5-ordinal_baseline",
+            "ledger-1795934948862614000-7-6-ordinal_baseline"
+          ],
+          "wall_ms": [
+            38.5328,
+            31.2868,
+            19.7218,
+            38.099,
+            34.6057,
+            19.7934,
+            21.2846
+          ],
+          "explain_indexes": "Output: toString(interval_end), toString(views)\n\nSorting (Sorting for ORDER BY)\n\u2502  Sort description: toString(interval_end) ASC\n\u2514\u2500\u2500ReadFromMergeTree (ledger_ci_1795934948862614000.ordinal_baseline)\n      Read type: Default\n      Parts: 3 | Granules: 70\n      Output: toString(interval_end), toString(views)\n      Prewhere filter\n      Prewhere filter column:  page_title_token = \\'Wikip\u00e9dia:Accueil_principal\\' AND project = \\'fr.m\\'\n      Indexes:\n        Min-Max\n          Condition: true\n          Parts: 3/3\n          Granules: 70/70\n        Partition\n          Condition: true\n          Parts: 3/3\n          Granules: 70/70\n        PrimaryKey\n          Condition: true\n          Parts: 3/3\n          Granules: 70/70\n        Ranges: 3\n",
+          "query_log": [
+            {
+              "query_id": "ledger-1795934948862614000-7-0-ordinal_baseline",
+              "query_duration_ms": 17,
+              "read_rows": "560376",
+              "read_bytes": "8812300",
+              "memory_usage": "7583753"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-7-1-ordinal_baseline",
+              "query_duration_ms": 18,
+              "read_rows": "560376",
+              "read_bytes": "8812300",
+              "memory_usage": "7583753"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-7-2-ordinal_baseline",
+              "query_duration_ms": 18,
+              "read_rows": "560376",
+              "read_bytes": "8812300",
+              "memory_usage": "7583753"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-7-3-ordinal_baseline",
+              "query_duration_ms": 16,
+              "read_rows": "560376",
+              "read_bytes": "8812300",
+              "memory_usage": "7583753"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-7-4-ordinal_baseline",
+              "query_duration_ms": 18,
+              "read_rows": "560376",
+              "read_bytes": "8812300",
+              "memory_usage": "7583753"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-7-5-ordinal_baseline",
+              "query_duration_ms": 17,
+              "read_rows": "560376",
+              "read_bytes": "8812300",
+              "memory_usage": "7583753"
+            },
+            {
+              "query_id": "ledger-1795934948862614000-7-6-ordinal_baseline",
+              "query_duration_ms": 19,
+              "read_rows": "560376",
+              "read_bytes": "8812300",
+              "memory_usage": "7583753"
+            }
+          ],
+          "median_wall_ms": 31.2868
+        }
+      }
+    }
+  ],
+  "measured_queries": 112
+}

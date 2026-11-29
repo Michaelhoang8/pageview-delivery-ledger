@@ -1,0 +1,27 @@
+name: pageview-delivery-ledger
+services:
+  clickhouse:
+    image: clickhouse/clickhouse-server:26.8.50.9@sha256:14537a5967d3db76ad06f7ba1ac07fff71c7f3578e837c91e92aacf4327caa00
+    platform: linux/amd64
+    ports:
+      - "127.0.0.1:18823:8123"
+    environment:
+      CLICKHOUSE_USER: ledger
+      CLICKHOUSE_PASSWORD: local-fixture-only
+      CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: "1"
+    volumes:
+      - clickhouse-data:/var/lib/clickhouse
+      - ./deploy/limits.xml:/etc/clickhouse-server/config.d/lab-limits.xml:ro
+    mem_limit: 2g
+    cpus: 2.0
+    ulimits:
+      nofile:
+        soft: 65536
+        hard: 65536
+    healthcheck:
+      test: ["CMD", "clickhouse-client", "--user", "ledger", "--password", "local-fixture-only", "--query", "SELECT 1"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+volumes:
+  clickhouse-data:

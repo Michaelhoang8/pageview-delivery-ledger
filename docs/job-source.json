@@ -1,0 +1,19 @@
+{
+  "employer": "Cloudflare",
+  "title": "Distributed Systems Engineer - Data Platform (Delivery, Database, Retrieval)",
+  "job_url": "https://job-boards.greenhouse.io/cloudflare/jobs/7462801",
+  "verified_on": "2026-11-29",
+  "verification": "Full official Greenhouse page and active application fields read through web tool.",
+  "location": "Hybrid; Toronto, Canada is one available location; province-remote eligibility not established.",
+  "seniority": "At least 3 years professional backend/infrastructure/database/distributed systems; application asks 2 years Go/Rust/C++ and 1 year database/streaming/API domain depth. Stretch role, not junior.",
+  "application_deadline": "2027-02-16",
+  "requirements_paraphrase": "Develop Go data delivery, storage and retrieval systems; ClickHouse analytical platform; retries, backpressure, idempotency, replication and degradation; performance investigation; service-level objectives and observability; SQL, streaming, GraphQL and Docker useful.",
+  "dataset_license_verified": {
+    "source": "https://dumps.wikimedia.org/other/pageviews/readme.html",
+    "license": "CC0 dedication explicitly stated for Analytics datasets",
+    "cross_check": "https://dumps.wikimedia.org/legal.html",
+    "checked_on": "2026-11-29",
+    "format_note": "Verified hourly end timestamp, aggregate counts, mobile-site suffix and legacy placeholder semantics; source title tokens and line bytes preserved."
+  },
+  "project_scope": "Single-host durable Go-to-ClickHouse publication, backpressure, replay/correction conflicts, crash recovery and independently reconciled aggregate queries. No distributed consensus, replication or production scale claim."
+}
