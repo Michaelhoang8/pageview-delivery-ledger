@@ -55,6 +55,7 @@ def main():
     checks = []
     errors = []
     screenshots = []
+    layout_measurements = []
 
     def check(name, condition=True):
         assert condition, name
@@ -65,6 +66,32 @@ def main():
         path = captures / (name + ".png")
         page.screenshot(path=str(path), full_page=full, animations="disabled")
         screenshots.append(path.relative_to(ROOT).as_posix())
+
+    def check_layout(page, name):
+        diagnostic = page.evaluate("""() => ({
+            viewport: innerWidth,
+            document_width: document.documentElement.scrollWidth,
+            candidates: [...document.querySelectorAll('main *')].map(element => {
+                const rect = element.getBoundingClientRect();
+                return {tag: element.tagName, id: element.id, class_name: element.className,
+                    left: rect.left, right: rect.right, client_width: element.clientWidth,
+                    scroll_width: element.scrollWidth, text: element.textContent.slice(0, 100)};
+            }).filter(element => element.right > innerWidth + 0.5 || element.left < -0.5).slice(0, 40)
+        })""")
+        if diagnostic["document_width"] > diagnostic["viewport"]:
+            stem = "overflow-" + name.replace(" ", "-")
+            (ROOT / "runtime" / (stem + ".json")).write_text(
+                json.dumps(diagnostic, indent=2) + "\n", encoding="utf-8", newline="\n"
+            )
+            page.screenshot(path=str(ROOT / "runtime" / (stem + ".png")), full_page=True)
+        layout_measurements.append(
+            {
+                "check": name,
+                "viewport": diagnostic["viewport"],
+                "document_width": diagnostic["document_width"],
+            }
+        )
+        check(name, diagnostic["document_width"] <= diagnostic["viewport"])
 
     try:
         with sync_playwright() as p:
@@ -236,9 +263,9 @@ def main():
                 mobile_page.goto(BASE, wait_until="networkidle")
                 for name in ("Publications", "Query inspector", "Recovery checks", "Submit batch"):
                     mobile_page.get_by_role("button", name=name, exact=True).click()
-                    check(
+                    check_layout(
+                        mobile_page,
                         f"{width}px_{name}_no_horizontal_overflow",
-                        mobile_page.evaluate("document.documentElement.scrollWidth <= innerWidth"),
                     )
                 mobile_page.get_by_role("button", name="Publications", exact=True).click()
                 if width == 390:
@@ -246,6 +273,41 @@ def main():
                     mobile_page.get_by_role("button", name="Query inspector", exact=True).click()
                     capture(mobile_page, "mobile-query", full=False)
                 mobile.close()
+            # Retain the actual Linux CI case that exposed the fixed-pixel strip
+            # overflow, then exercise a clearly labeled denser layout-only case.
+            density_fixture = json.loads(
+                (ROOT / "tests/fixtures/linux-reader-correction.json").read_text()
+            )
+            for sample_count in (len(density_fixture["correction"]["samples"]), 2000):
+                density_report = json.loads(
+                    (ROOT / "evidence/failure-qualification.json").read_text()
+                )
+                correction = json.loads(json.dumps(density_fixture["correction"]))
+                if sample_count == 2000:
+                    actual_samples = correction["samples"]
+                    correction["samples"] = [
+                        actual_samples[index % len(actual_samples)] for index in range(sample_count)
+                    ]
+                density_report["checks"] = [
+                    correction if item["case"] == correction["case"] else item
+                    for item in density_report["checks"]
+                ]
+                dense = browser.new_context(
+                    viewport={"width": 390, "height": 844}, reduced_motion="reduce"
+                )
+                dense.route(
+                    "**/api/evidence/failure-qualification.json",
+                    lambda route: route.fulfill(json=density_report),
+                )
+                dense_page = dense.new_page()
+                dense_page.goto(BASE, wait_until="networkidle")
+                dense_page.get_by_role("button", name="Recovery checks", exact=True).click()
+                check(
+                    f"density_{sample_count}_all_sample_elements_preserved",
+                    dense_page.locator(".reader-samples span").count() == sample_count,
+                )
+                check_layout(dense_page, f"390px_density_{sample_count}_no_horizontal_overflow")
+                dense.close()
             assert not errors, errors
             check("zero_unexpected_browser_errors")
             browser_version = browser.version
@@ -298,6 +360,7 @@ def main():
             "passed": len(checks),
             "checks": checks,
             "unexpected_errors": errors,
+            "layout_measurements": layout_measurements,
             "screenshots": screenshots,
             "recording": {
                 "file": "evidence/walkthrough.mp4",

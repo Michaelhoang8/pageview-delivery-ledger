@@ -13,11 +13,11 @@ The Windows race detector used the existing LLVM-MinGW clang toolchain.
 | Full database forced restart | SIGKILL/up on owned container, same volume, original receipts and content preserved |
 | Actual failure qualification | 16 checks; seven process-kill points, three HTTP fault modes, reader correction, drift refusal, four query-log counts |
 | Actual HTTP | 23 checks; origin/CSRF/path/query bounds, real publication, 12 concurrent replays, disconnected producer, restart |
-| Browser | 31 checks; actual source-file replay, receipt-download bytes, live oracle-matched queries, hostile text fixture, reload, 390/768px overflow checks |
+| Browser | 35 checks; actual source-file replay, receipt-download bytes, live oracle-matched queries, hostile text fixture, reload, 390/768px overflow checks, actual Linux reader-density and 2,000-sample layout regressions |
 | Retained-evidence mutation suite | 13 tests including unchanged baseline; 12 corruptions rejected |
 | Full query experiment | Nine byte-key cases, 126 timed queries, identical answers across layouts |
 | Smaller CI data path executed locally | 560,376 genuine rows, 1,146,020 views, eight query cases / 112 timed queries; browser path passed |
-| Presentation | Nine actual screenshots, 14.64-second actual browser recording, desktop/mobile visual review |
+| Presentation | Nine actual screenshots, approximately 15-second actual browser recording, desktop/mobile visual review |
 | Formatting | Go fmt, Prettier and Ruff checks |
 
 `evidence/go-tests.jsonl` and `go-validation.json` identify every executed Go case.
@@ -28,8 +28,17 @@ or reader sample counts; the assertions do not require a particular timing win.
 
 The GitHub workflow is configured for core tests on Ubuntu 24.04 and Windows 2025,
 plus a real pinned ClickHouse/browser integration job on Ubuntu 24.04. The local
-record above does **not** claim that a remote CI job has already run. GitHub's
-workflow result is the authority for that separate environment.
+record above describes the Windows execution; GitHub's workflow result is the
+authority for the separate remote environment.
+
+The initial remote run passed both OS core jobs and the real database/recovery/API
+checks, then caught mobile overflow with 157 reader samples rather than the 57 in
+the retained Windows run. A fixed one-pixel minimum plus two-pixel gaps expanded
+the 390px page to 514px. Fractional flex widths now preserve every sample without
+fixed gaps or clipping. The exact Linux excerpt is a committed regression fixture;
+a separate 2,000-sample layout-only fixture checks a denser case. Original
+document-width assertions remain intact. Failed runs now retain element bounds
+and a screenshot for diagnosis. See `evidence/linux-overflow-regression.json`.
 
 An independent reviewer also performed a read-only live database audit without
 using the Go parser: all source and reconstructed-column hashes, project sums,

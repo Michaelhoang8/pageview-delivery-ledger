@@ -86,6 +86,8 @@ jobs:
             evidence/screenshots/
             evidence/walkthrough.mp4
             runtime/*server*.log
+            runtime/overflow-*.json
+            runtime/overflow-*.png
           if-no-files-found: error
       - name: Stop owned service
         if: always()

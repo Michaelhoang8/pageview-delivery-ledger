@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "created_at_utc": "2026-11-29T06:55:51.630039+00:00",
+  "created_at_utc": "2026-11-29T07:08:35.104789+00:00",
   "scope": "Publishable files; excludes runtime/caches and this manifest itself. No file exceeds 50 MiB.",
   "files": [
     {
@@ -10,8 +10,8 @@
     },
     {
       "path": ".github/workflows/validate.yml",
-      "bytes": 3344,
-      "sha256": "136cfc18a549122c876ddee8dd021866c1f19a7fc43200e142f9604867354829"
+      "bytes": 3415,
+      "sha256": "012d232bcd8d524894ed0ff67a9838dcdc1864d135a6639a8c9661b552781a43"
     },
     {
       "path": ".gitignore",
@@ -25,8 +25,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 5808,
-      "sha256": "d75df45c76a48fc24cf916d8b45fd4a3906b95b8979856759fd10dd877eba53e"
+      "bytes": 5833,
+      "sha256": "cf714654f5dcbca483c4caff3d84563307c1c3a13c142a05d7afd15f0cd25301"
     },
     {
       "path": "cmd/ledger/main.go",
@@ -125,8 +125,8 @@
     },
     {
       "path": "docs/VALIDATION.md",
-      "bytes": 3577,
-      "sha256": "4167f20b4c6da5369ac426deec13aedcdf78a43ecc6814e560f6c7314869c2bf"
+      "bytes": 4280,
+      "sha256": "ec4774ffd601f3bd9a4140fb2506a372ebd2009290061d9c098ab6aec353d2e5"
     },
     {
       "path": "docs/job-source.json",
@@ -135,8 +135,8 @@
     },
     {
       "path": "evidence/browser-validation.json",
-      "bytes": 2409,
-      "sha256": "d342d60e2f4af39723a201256d33a1ebcc055079ed235e7e9864e364e048258a"
+      "bytes": 3887,
+      "sha256": "75f742aaf195aabac717c6fcee0b1c42d85a2a76239ad4c3cea9c3b58520a23f"
     },
     {
       "path": "evidence/ci-reconciliation.json",
@@ -169,14 +169,19 @@
       "sha256": "d1636c549d9853b1c8003a97debf613eb4a3b46c1f55d05a9c361641e1e7f79d"
     },
     {
+      "path": "evidence/linux-overflow-regression.json",
+      "bytes": 4587,
+      "sha256": "0c00a6fd984e8b54cb420db0e179c4630425535bb582fec7e678f232f70d7b14"
+    },
+    {
       "path": "evidence/query-cache-observation.json",
       "bytes": 15239,
       "sha256": "f2bef0809e4034607ea5da5c264edce2822524d38f85fd47602ca73e1712f479"
     },
     {
       "path": "evidence/screenshots/concurrent-readers.png",
-      "bytes": 63158,
-      "sha256": "8b9bc0b036d4023db6a5d1294c9767e7d5a763d591c24269be3246dcf313a371"
+      "bytes": 63105,
+      "sha256": "4144ba4290b619ed1b6f07691522639ae50b8ce9af3b7bd490fc946c2620c705"
     },
     {
       "path": "evidence/screenshots/mobile-publications.png",
@@ -195,8 +200,8 @@
     },
     {
       "path": "evidence/screenshots/query-inspector.png",
-      "bytes": 64375,
-      "sha256": "7ec5cb987885682da8f38bf5fc267f9ae151d158952e85b21e42a6e2dfefb4df"
+      "bytes": 64332,
+      "sha256": "2c33371cf68e4b9f6d1bf63871e21d92851eb5392dde016ccb32a6501320905b"
     },
     {
       "path": "evidence/screenshots/query-plan.png",
@@ -210,8 +215,8 @@
     },
     {
       "path": "evidence/screenshots/recovery-checks.png",
-      "bytes": 98869,
-      "sha256": "7ba618df5d71397a0012f4f7b70ae7983042b271c93b0d24f830cf8e218e50d1"
+      "bytes": 98816,
+      "sha256": "8fa8e780a985f4e6ec58991edd050579b57aee4ee89088c600a308c078d88adb"
     },
     {
       "path": "evidence/screenshots/replay-admission.png",
@@ -220,8 +225,8 @@
     },
     {
       "path": "evidence/walkthrough.mp4",
-      "bytes": 648259,
-      "sha256": "671fdf7509fbec6cb8d5e21b7eeb6ff664f880111cc0cc56fe25cd197659c38d"
+      "bytes": 771679,
+      "sha256": "f15586e0e9a309e1674ef88b83eaca9b8ff6854ca54ed7a9aa49b4c5ec4a0baa"
     },
     {
       "path": "go.mod",
@@ -285,8 +290,8 @@
     },
     {
       "path": "internal/ledger/web/style.css",
-      "bytes": 12598,
-      "sha256": "553a2789255eeb93c5c12c035f9067ce4601629902dee63d8fc91a2d15eb6dea"
+      "bytes": 12799,
+      "sha256": "ee6ff7d8c87e33fbadb403c55b51de245de0b2ff1d22a413930ac7c5862a83fb"
     },
     {
       "path": "package-lock.json",
@@ -345,8 +350,8 @@
     },
     {
       "path": "scripts/verify_browser.py",
-      "bytes": 14345,
-      "sha256": "5446a03a3ae9c64b1437d8f3172bd2f781d78d8a7b071dc6e410420e8d737053"
+      "bytes": 17719,
+      "sha256": "33808e2e5f4077887120b470d0f7e43a67207d4bcbdd1911f2a028f20424bc46"
     },
     {
       "path": "scripts/verify_http.py",
@@ -357,6 +362,11 @@
       "path": "scripts/verify_retained.py",
       "bytes": 7063,
       "sha256": "fb236ff7aafc86afd18412d84946e326a48855df2ac650902e7a7c388eaacf57"
+    },
+    {
+      "path": "tests/fixtures/linux-reader-correction.json",
+      "bytes": 30530,
+      "sha256": "68c14b1ee615ba47140bb13755ace33b7e8b1280a624f099674b1b04f1271ada"
     },
     {
       "path": "vendor/go.etcd.io/bbolt/.gitattributes",
@@ -2369,6 +2379,6 @@
       "sha256": "06152caa68693e43430a9f07cbe9bac0180f9d08af413dea4e3f2681c3f9f08b"
     }
   ],
-  "file_count": 473,
-  "total_bytes": 68504887
+  "file_count": 475,
+  "total_bytes": 68669127
 }

@@ -559,12 +559,15 @@ pre {
 .reader-samples {
   display: flex;
   height: 55px;
-  gap: 2px;
+  gap: 0;
   margin: 22px 0;
 }
 .reader-samples span {
-  flex: 1;
-  min-width: 1px;
+  /* A fast run can have more samples than available CSS pixels. Preserve every
+     sample element while allowing fractional widths; fixed gaps/minimums grow
+     the whole page on narrow screens. */
+  flex: 1 1 0;
+  min-width: 0;
   background: #99b99b;
 }
 .reader-samples span.new {

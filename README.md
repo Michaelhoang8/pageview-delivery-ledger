@@ -44,7 +44,7 @@ unlimited "exactly once" guarantee. See [architecture](docs/ARCHITECTURE.md).
 | [Full reconciliation](evidence/full-reconciliation.json) | All source hashes, per-project arithmetic, durable receipts, restart and 126 measured queries |
 | [Failure qualification](evidence/failure-qualification.json) | 16 actual failure, reader and query-log assertions |
 | [HTTP validation](evidence/http-validation.json) | 23 actual API checks, concurrent replay, disconnected producer and reload |
-| [Browser validation](evidence/browser-validation.json) | 31 checks, real receipt bytes, XSS fixture and responsive views |
+| [Browser validation](evidence/browser-validation.json) | 35 checks, real receipt bytes, XSS fixture, responsive views and dense-reader regression |
 | [Go validation](evidence/go-validation.json) | Actual test names, race-detector environment and vet result |
 | [Screenshots](evidence/screenshots/) · [recording](evidence/walkthrough.mp4) | Real local application captures; the video is an automated interaction recording |
 
