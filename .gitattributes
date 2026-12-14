@@ -1,7 +1,0 @@
-* text=auto eol=lf
-data/** -text
-evidence/** -text
-vendor/** -text
-*.gz binary
-*.png binary
-*.mp4 binary

@@ -4,7 +4,9 @@ A Go delivery service that publishes complete hourly partitions to ClickHouse,
 survives lost acknowledgments, and preserves the original source bytes for
 independent reconciliation.
 
-![Publication history and source integrity](evidence/screenshots/publications.png)
+![Hourly Wikipedia pageview publications and one batch's delivery timeline](evidence/screenshots/readme-hero.png)
+
+<sub>[Full screen](evidence/screenshots/publications.png)</sub>
 
 The retained run uses **6,557,898 real Wikimedia aggregate pageview rows** across
 three hours and four site projects. Python independently reconciles all
