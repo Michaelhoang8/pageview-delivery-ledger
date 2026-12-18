@@ -14,11 +14,6 @@ three hours and four site projects. Python independently reconciles all
 hashes. The database was killed and restarted against its existing volume before
 the exports were checked.
 
-This is a local engineering exercise informed by a verified Canadian
-[Cloudflare data-platform role](https://job-boards.greenhouse.io/cloudflare/jobs/7462801),
-not an employer system or a claim of production experience. The role is a
-senior stretch reference; see [job mapping](docs/JOB-MAPPING.md).
-
 ## What is implemented
 
 - Durable bbolt admission: received-byte identity, same-key conflict detection,
@@ -93,7 +88,7 @@ python scripts/verify_browser.py --scope ci --binary runtime/ledger
 
 [Runbook](docs/RUNBOOK.md) covers corrections, retry, cleanup, capacity and shutdown.
 [Threat model](docs/THREAT-MODEL.md) explains the loopback development profile.
-[Interview guide](docs/INTERVIEW.md) gives a conversational explanation grounded
+ gives a conversational explanation grounded
 in the code and retained results.
 
 ## Source boundaries
