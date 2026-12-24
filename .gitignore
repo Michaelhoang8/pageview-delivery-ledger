@@ -1,0 +1,10 @@
+.cache/
+runtime/
+.runtime/
+.venv/
+.ruff_cache/
+node_modules/
+__pycache__/
+*.exe
+*.bolt
+*.db

@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "executed_at_utc": "2026-11-29T07:07:56.610597+00:00",
+  "browser": "Chromium 145.0.7632.6",
+  "playwright": "1.58.0",
+  "scope": "full",
+  "passed": 35,
+  "checks": [
+    "three_actual_published_partitions",
+    "live_row_count_matches_independent_report",
+    "live_view_total_matches_independent_arithmetic",
+    "source_end_timestamp_and_mobile_scope_visible",
+    "selected_receipt_exact_source_digest",
+    "all_six_durable_transitions_visible",
+    "actual_browser_download_bytes_equal_receipt",
+    "live_exact_title_query_rows",
+    "live_query_values_equal_independent_source_scan",
+    "exact_title_byte_hex_visible",
+    "retained_measured_queries_loaded",
+    "actual_primary_key_plan_visible",
+    "missing_title_has_no_fabricated_results",
+    "executed_failure_checks_visible",
+    "equal_row_count_reader_samples_visible",
+    "reader_contains_both_complete_versions",
+    "actual_browser_gzip_replay_accepted",
+    "browser_replay_retains_original_receipt",
+    "replay_adds_no_delivery_or_revision",
+    "replay_keeps_18_audit_entries_and_zero_spool",
+    "reload_preserves_published_state",
+    "untrusted_evidence_title_rendered_as_text",
+    "390px_Publications_no_horizontal_overflow",
+    "390px_Query inspector_no_horizontal_overflow",
+    "390px_Recovery checks_no_horizontal_overflow",
+    "390px_Submit batch_no_horizontal_overflow",
+    "768px_Publications_no_horizontal_overflow",
+    "768px_Query inspector_no_horizontal_overflow",
+    "768px_Recovery checks_no_horizontal_overflow",
+    "768px_Submit batch_no_horizontal_overflow",
+    "density_157_all_sample_elements_preserved",
+    "390px_density_157_no_horizontal_overflow",
+    "density_2000_all_sample_elements_preserved",
+    "390px_density_2000_no_horizontal_overflow",
+    "zero_unexpected_browser_errors"
+  ],
+  "unexpected_errors": [],
+  "layout_measurements": [
+    {
+      "check": "390px_Publications_no_horizontal_overflow",
+      "viewport": 390,
+      "document_width": 390
+    },
+    {
+      "check": "390px_Query inspector_no_horizontal_overflow",
+      "viewport": 390,
+      "document_width": 390
+    },
+    {
+      "check": "390px_Recovery checks_no_horizontal_overflow",
+      "viewport": 390,
+      "document_width": 390
+    },
+    {
+      "check": "390px_Submit batch_no_horizontal_overflow",
+      "viewport": 390,
+      "document_width": 390
+    },
+    {
+      "check": "768px_Publications_no_horizontal_overflow",
+      "viewport": 768,
+      "document_width": 768
+    },
+    {
+      "check": "768px_Query inspector_no_horizontal_overflow",
+      "viewport": 768,
+      "document_width": 768
+    },
+    {
+      "check": "768px_Recovery checks_no_horizontal_overflow",
+      "viewport": 768,
+      "document_width": 768
+    },
+    {
+      "check": "768px_Submit batch_no_horizontal_overflow",
+      "viewport": 768,
+      "document_width": 768
+    },
+    {
+      "check": "390px_density_157_no_horizontal_overflow",
+      "viewport": 390,
+      "document_width": 390
+    },
+    {
+      "check": "390px_density_2000_no_horizontal_overflow",
+      "viewport": 390,
+      "document_width": 390
+    }
+  ],
+  "screenshots": [
+    "evidence/screenshots/publications.png",
+    "evidence/screenshots/receipt-history.png",
+    "evidence/screenshots/query-inspector.png",
+    "evidence/screenshots/query-plan.png",
+    "evidence/screenshots/recovery-checks.png",
+    "evidence/screenshots/concurrent-readers.png",
+    "evidence/screenshots/replay-admission.png",
+    "evidence/screenshots/mobile-publications.png",
+    "evidence/screenshots/mobile-query.png"
+  ],
+  "recording": {
+    "file": "evidence/walkthrough.mp4",
+    "duration_seconds": 14.72,
+    "sha256": "f15586e0e9a309e1674ef88b83eaca9b8ff6854ca54ed7a9aa49b4c5ec4a0baa",
+    "description": "Actual automated browser interaction with live local Go and ClickHouse; no composited or generated screens."
+  }
+}

@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Pageview delivery ledger</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/">P<span>V</span><b>Delivery ledger</b></a>
+      <div class="origin">
+        <i></i> Local ClickHouse <span id="connection">connecting</span>
+      </div>
+    </header>
+    <main>
+      <nav aria-label="Views">
+        <button class="active" data-view="deliveries">Publications</button
+        ><button data-view="queries">Query inspector</button
+        ><button data-view="failures">Recovery checks</button
+        ><button data-view="admission">Submit batch</button>
+      </nav>
+      <section id="deliveries" class="view active">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Wikimedia · CC0 · observed source data</p>
+            <h1>Hourly publications</h1>
+          </div>
+          <button id="refresh">Refresh ledger</button>
+        </div>
+        <div class="summary-line">
+          <strong id="row-total">—</strong><span>published rows</span
+          ><strong id="view-total">—</strong><span>aggregate pageviews</span
+          ><span id="scope-label"></span>
+        </div>
+        <p class="note">
+          Times mark the end of each UTC hour. Mobile site domains remain
+          separate; these counts do not identify people.
+        </p>
+        <div id="partitions" class="partition-list"></div>
+        <div class="ledger-layout">
+          <section class="batch-list">
+            <h2>Delivery history <span id="batch-count"></span></h2>
+            <div id="batches"></div>
+          </section>
+          <section class="detail" id="detail">
+            <p>Select a delivery to inspect its durable transitions.</p>
+          </section>
+        </div>
+        <footer>
+          <span id="spool"></span
+          ><span>Single host writer · atomic replacement per hour</span>
+        </footer>
+      </section>
+      <section id="queries" class="view">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Exact title bytes · parameterized SQL</p>
+            <h1>Query inspector</h1>
+          </div>
+          <span class="small-label">24-hour range limit</span>
+        </div>
+        <div class="query-layout">
+          <form id="query-form">
+            <label
+              >Project<select id="project">
+                <option>en</option>
+                <option>en.m</option>
+                <option>fr</option>
+                <option>fr.m</option>
+              </select></label
+            ><label
+              >Page title token<input
+                id="title-token"
+                value="Main_Page"
+                required
+                maxlength="4096" /></label
+            ><label
+              >Interval start (UTC)<input
+                id="query-from"
+                value="2026-11-27T23:00:00Z"
+                required /></label
+            ><label
+              >Interval end (UTC)<input
+                id="query-to"
+                value="2026-11-28T02:00:00Z"
+                required /></label
+            ><button type="submit" class="primary">Run query</button>
+            <p class="note">
+              Title tokens are sent as UTF-8 hex. Publisher quotes and
+              underscores are preserved.
+            </p>
+          </form>
+          <section>
+            <div id="query-results" class="query-results">
+              <p>Select a retained query below or enter an exact title.</p>
+            </div>
+            <div id="query-hex" class="hash-line"></div>
+          </section>
+        </div>
+        <div class="section-heading compact">
+          <h2>Measured sort layouts</h2>
+          <span class="small-label"
+            >Actual EXPLAIN + query_log · warm local runs</span
+          >
+        </div>
+        <div id="benchmark"></div>
+      </section>
+      <section id="failures" class="view">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Actual processes and loopback HTTP faults</p>
+            <h1>Recovery checks</h1>
+          </div>
+          <span id="check-count" class="badge"></span>
+        </div>
+        <p class="note">
+          Controlled failure fixtures use 2,000 source rows. The correction
+          changes one count for testing; it is not a publisher revision.
+        </p>
+        <div id="failure-list"></div>
+        <div id="reader-proof"></div>
+      </section>
+      <section id="admission" class="view">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Durable admission · bounded local spool</p>
+            <h1>Submit batch</h1>
+          </div>
+        </div>
+        <div class="query-layout">
+          <form id="delivery-form">
+            <label
+              >Gzip source extract<input
+                id="batch-file"
+                type="file"
+                accept=".gz"
+                required /></label
+            ><label
+              >Immutable delivery key<input
+                id="delivery-key"
+                pattern="[a-z][a-z0-9_\-]{2,79}"
+                value="review-hour-03"
+                required /></label
+            ><label
+              >UTC interval end<input
+                id="delivery-end"
+                value="2026-11-28T03:00:00Z"
+                required /></label
+            ><label
+              >Expected current revision<input
+                id="expected-revision"
+                type="number"
+                min="0"
+                max="999"
+                value="0"
+                required /></label
+            ><button class="primary" type="submit">Admit delivery</button>
+          </form>
+          <section class="admission-notes">
+            <h2>Admission contract</h2>
+            <dl>
+              <dt>Identity</dt>
+              <dd>
+                Key + hour + expected revision + SHA-256 of received gzip bytes.
+              </dd>
+              <dt>Replay</dt>
+              <dd>
+                The same request returns its original receipt. Changed content
+                under the same key is rejected.
+              </dd>
+              <dt>Capacity</dt>
+              <dd>
+                24 MiB per upload, four pending deliveries, 96 MiB logical
+                spool.
+              </dd>
+              <dt>Validation</dt>
+              <dd>
+                Source bytes, row keys, ordinals and column values must agree
+                before publication.
+              </dd>
+            </dl>
+            <output id="delivery-result" aria-live="polite"></output>
+          </section>
+        </div>
+      </section>
+      <div id="status" role="status" aria-live="polite"></div>
+    </main>
+  </body>
+</html>

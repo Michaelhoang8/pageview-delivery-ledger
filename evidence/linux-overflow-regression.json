@@ -1,0 +1,209 @@
+{
+  "source_run": "https://github.com/Michaelhoang8/pageview-delivery-ledger/actions/runs/46235859533",
+  "artifact_id": 15299826654,
+  "source_report_sha256": "df000b0230e5b6d3eab4d6550d97f3048b699af4e474cf664a1604b900415ee0",
+  "actual_ci_reader_samples": 157,
+  "local_original_reader_samples": 57,
+  "before_fix": {
+    "viewport": 390,
+    "documentWidth": 514,
+    "overflow": [
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "class": "",
+        "left": 332.390625,
+        "right": 402.78125,
+        "client": 70,
+        "scroll": 70
+      },
+      {
+        "tag": "SPAN",
+        "id": "",
+        "class": "new",
+        "left": 390,
+        "right": 391,
+        "client": 1,
+        "scroll": 1
+      },
+      {
+        "tag": "SPAN",
+        "id": "",
+        "class": "new",
+        "left": 393,
+        "right": 394,
+        "client": 1,
+        "scroll": 1
+      },
+      {
+        "tag": "SPAN",
+        "id": "",
+        "class": "new",
+        "left": 396,
+        "right": 397,
+        "client": 1,
+        "scroll": 1
+      },
+      {
+        "tag": "SPAN",
+        "id": "",
+        "class": "new",
+        "left": 399,
+        "right": 400,
+        "client": 1,
+        "scroll": 1
+      },
+      {
+        "tag": "SPAN",
+        "id": "",
+        "class": "new",
+        "left": 402,
+        "right": 403,
+        "client": 1,
+        "scroll": 1
+      },
+      {
+        "tag": "SPAN",
+        "id": "",
+        "class": "new",
+        "left": 405,
+        "right": 406,
+        "client": 1,
+        "scroll": 1
+      },
+      {
+        "tag": "SPAN",
+        "id": "",
+        "class": "new",
+        "left": 408,
+        "right": 409,
+        "client": 1,
+        "scroll": 1
+      },
+      {
+        "tag": "SPAN",
+        "id": "",
+        "class": "new",
+        "left": 411,
+        "right": 412,
+        "client": 1,
+        "scroll": 1
+      },
+      {
+        "tag": "SPAN",
+        "id": "",
+        "class": "new",
+        "left": 414,
+        "right": 415,
+        "client": 1,
+        "scroll": 1
+      },
+      {
+        "tag": "SPAN",
+        "id": "",
+        "class": "new",
+        "left": 417,
+        "right": 418,
+        "client": 1,
+        "scroll": 1
+      },
+      {
+        "tag": "SPAN",
+        "id": "",
+        "class": "new",
+        "left": 420,
+        "right": 421,
+        "client": 1,
+        "scroll": 1
+      },
+      {
+        "tag": "SPAN",
+        "id": "",
+        "class": "new",
+        "left": 423,
+        "right": 424,
+        "client": 1,
+        "scroll": 1
+      },
+      {
+        "tag": "SPAN",
+        "id": "",
+        "class": "new",
+        "left": 426,
+        "right": 427,
+        "client": 1,
+        "scroll": 1
+      },
+      {
+        "tag": "SPAN",
+        "id": "",
+        "class": "new",
+        "left": 429,
+        "right": 430,
+        "client": 1,
+        "scroll": 1
+      },
+      {
+        "tag": "SPAN",
+        "id": "",
+        "class": "new",
+        "left": 432,
+        "right": 433,
+        "client": 1,
+        "scroll": 1
+      },
+      {
+        "tag": "SPAN",
+        "id": "",
+        "class": "new",
+        "left": 435,
+        "right": 436,
+        "client": 1,
+        "scroll": 1
+      },
+      {
+        "tag": "SPAN",
+        "id": "",
+        "class": "new",
+        "left": 438,
+        "right": 439,
+        "client": 1,
+        "scroll": 1
+      },
+      {
+        "tag": "SPAN",
+        "id": "",
+        "class": "new",
+        "left": 441,
+        "right": 442,
+        "client": 1,
+        "scroll": 1
+      },
+      {
+        "tag": "SPAN",
+        "id": "",
+        "class": "new",
+        "left": 444,
+        "right": 445,
+        "client": 1,
+        "scroll": 1
+      }
+    ]
+  },
+  "root_cause": "Fixed 1px minimum sample widths and 2px gaps required 469px for 157 samples inside the 300px reader strip; the 390px page expanded to 514px.",
+  "fix": "Every sample remains a flex element; zero fixed gap and zero minimum width allow fractional allocation without clipping. The no-page-overflow assertion is unchanged.",
+  "after_fix": [
+    {
+      "check": "390px_density_157_no_horizontal_overflow",
+      "viewport": 390,
+      "document_width": 390
+    },
+    {
+      "check": "390px_density_2000_no_horizontal_overflow",
+      "viewport": 390,
+      "document_width": 390
+    }
+  ],
+  "dense_fixture_scope": "157 samples are the exact actual Linux CI excerpt; 2000 samples are an explicitly synthetic layout-only repetition, not a measured runtime result.",
+  "browser_validation_executed_at_utc": "2026-11-29T07:07:56.610597+00:00"
+}

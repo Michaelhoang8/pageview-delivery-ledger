@@ -1,0 +1,94 @@
+name: Validate delivery and recovery
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  core:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    env:
+      GOTOOLCHAIN: local
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.27.4'
+          cache: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Core state machine, parser, HTTP boundaries and real OS lock
+        run: go test -mod=vendor -count=1 -timeout=90s ./...
+      - name: Race detector and retained test evidence
+        if: runner.os == 'Linux'
+        run: python scripts/validate_go.py --race
+      - name: Static checks
+        run: go vet -mod=vendor ./...
+      - name: Independent committed source and evidence checks
+        run: python scripts/verify_retained.py
+      - name: Evidence corruption mutations
+        run: python -m unittest discover -s scripts -p 'test_*.py' -v
+  clickhouse:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      GOTOOLCHAIN: local
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.27.4'
+          cache: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run format:check
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m ruff check scripts
+      - run: python -m ruff format --check scripts
+      - run: python -m playwright install --with-deps chromium
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: python -c "from pathlib import Path; Path('runtime').mkdir(exist_ok=True)"
+      - run: go build -mod=vendor -o runtime/ledger ./cmd/ledger
+      - name: Actual checksum-pinned ClickHouse server
+        run: docker compose up -d --wait
+      - name: Real 560376-row CI subset, restart and query measurements
+        run: python scripts/reconcile.py --scope ci --binary runtime/ledger --restart-container
+      - name: Actual process kills, lost responses and concurrent readers
+        run: python scripts/qualify.py --binary runtime/ledger
+      - name: Actual HTTP admission, replay, limits and reload
+        run: python scripts/verify_http.py --binary runtime/ledger
+      - name: Real browser workflow and recording
+        run: python scripts/verify_browser.py --scope ci --binary runtime/ledger
+      - name: Reconcile fresh evidence
+        run: python scripts/verify_retained.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-clickhouse-and-browser-evidence
+          path: |
+            evidence/ci-reconciliation.json
+            evidence/failure-qualification.json
+            evidence/http-validation.json
+            evidence/browser-validation.json
+            evidence/screenshots/
+            evidence/walkthrough.mp4
+            runtime/*server*.log
+            runtime/overflow-*.json
+            runtime/overflow-*.png
+          if-no-files-found: error
+      - name: Stop owned service
+        if: always()
+        run: docker compose down

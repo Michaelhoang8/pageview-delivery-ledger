@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "license": "CC0-1.0",
+  "retrieved_on": "2026-11-29",
+  "semantics": "Filename marks the END of the UTC interval. Counts are aggregate pageviews, not unique people or raw requests. Project suffix .m identifies a mobile site, not mobile devices or apps. Fourth field is retained as a legacy placeholder, not analyzed as bandwidth. Titles and all selected source line bytes are unchanged.",
+  "selection": {
+    "full": [
+      "en",
+      "en.m",
+      "fr",
+      "fr.m"
+    ],
+    "ci": [
+      "fr",
+      "fr.m"
+    ]
+  },
+  "records": [
+    {
+      "scope": "full",
+      "file": "data/full/pageviews-20261128-000000.gz",
+      "compressed_sha256": "fae5203e92c5f2832aadd8f0a3f0c5181f4d94590a75d84a25b30b89dd20f0df",
+      "compressed_bytes": 18240668,
+      "interval_start_utc": "2026-11-27T23:00:00Z",
+      "interval_end_utc": "2026-11-28T00:00:00Z",
+      "source_url": "https://dumps.wikimedia.org/other/pageviews/2026/2026-11/pageviews-20261128-000000.gz",
+      "source_sha256": "57af03b125c2946f482c1c5d0e670947dd920b857aa0aae6155d2f29281f1513",
+      "rows": 2244371,
+      "raw_bytes": 65078385,
+      "views": 8797677,
+      "raw_sha256": "7497745970483e8c117a7135f66c34321033cc4047fec748982c9b3a2fab9e1d",
+      "projects": {
+        "en": 907520,
+        "en.m": 1100772,
+        "fr": 87277,
+        "fr.m": 148802
+      },
+      "legacy_values": {
+        "0": 2244371
+      },
+      "invalid_utf8_titles": 0,
+      "max_line_bytes": 249,
+      "raw_key_order_inversions": 940
+    },
+    {
+      "scope": "ci",
+      "file": "data/ci/pageviews-20261128-000000.gz",
+      "compressed_sha256": "b7d0e726146bb0a9dff9d7cc2d3d1e6e1232422fee0fc83a8660e5ed54809b95",
+      "compressed_bytes": 1993758,
+      "interval_start_utc": "2026-11-27T23:00:00Z",
+      "interval_end_utc": "2026-11-28T00:00:00Z",
+      "source_url": "https://dumps.wikimedia.org/other/pageviews/2026/2026-11/pageviews-20261128-000000.gz",
+      "source_sha256": "57af03b125c2946f482c1c5d0e670947dd920b857aa0aae6155d2f29281f1513",
+      "rows": 236079,
+      "raw_bytes": 6665949,
+      "views": 536700,
+      "raw_sha256": "128ecc8cedc3ad1f82bc503e67e91d773f52a591f6624081de29881a18cd49bc",
+      "projects": {
+        "fr": 87277,
+        "fr.m": 148802
+      },
+      "legacy_values": {
+        "0": 236079
+      },
+      "invalid_utf8_titles": 0,
+      "max_line_bytes": 245,
+      "raw_key_order_inversions": 12
+    },
+    {
+      "scope": "full",
+      "file": "data/full/pageviews-20261128-010000.gz",
+      "compressed_sha256": "1fbf11231f365e3a927529ca376846bdc8e95da2182a66697f6a91fb3246b981",
+      "compressed_bytes": 17674669,
+      "interval_start_utc": "2026-11-28T00:00:00Z",
+      "interval_end_utc": "2026-11-28T01:00:00Z",
+      "source_url": "https://dumps.wikimedia.org/other/pageviews/2026/2026-11/pageviews-20261128-010000.gz",
+      "source_sha256": "5e437fd94e28eeebac4ef66af98cd2eaa269b95f7e9dd71b38f2e4054ad3eabb",
+      "rows": 2168781,
+      "raw_bytes": 63048528,
+      "views": 8397149,
+      "raw_sha256": "fddc1251b962e1164c956e9c038db73ab66c6532d0618cbb1f00c4211eb2f780",
+      "projects": {
+        "en": 917341,
+        "en.m": 1068195,
+        "fr": 72656,
+        "fr.m": 110589
+      },
+      "legacy_values": {
+        "0": 2168781
+      },
+      "invalid_utf8_titles": 0,
+      "max_line_bytes": 265,
+      "raw_key_order_inversions": 967
+    },
+    {
+      "scope": "ci",
+      "file": "data/ci/pageviews-20261128-010000.gz",
+      "compressed_sha256": "0e38108dc723858f99b9c0b71a322e6c8e217ada4ddc567cb9e2c59828846197",
+      "compressed_bytes": 1572512,
+      "interval_start_utc": "2026-11-28T00:00:00Z",
+      "interval_end_utc": "2026-11-28T01:00:00Z",
+      "source_url": "https://dumps.wikimedia.org/other/pageviews/2026/2026-11/pageviews-20261128-010000.gz",
+      "source_sha256": "5e437fd94e28eeebac4ef66af98cd2eaa269b95f7e9dd71b38f2e4054ad3eabb",
+      "rows": 183245,
+      "raw_bytes": 5176653,
+      "views": 358706,
+      "raw_sha256": "e785bd4a07d90805cc19c67c95aff4d6b43a9a4788b3ce495b59e92c4520231f",
+      "projects": {
+        "fr": 72656,
+        "fr.m": 110589
+      },
+      "legacy_values": {
+        "0": 183245
+      },
+      "invalid_utf8_titles": 0,
+      "max_line_bytes": 256,
+      "raw_key_order_inversions": 14
+    },
+    {
+      "scope": "full",
+      "file": "data/full/pageviews-20261128-020000.gz",
+      "compressed_sha256": "92566dfa8a8008c01f822500ba63e51a6ec7101674ce57c6a9d718758a952c65",
+      "compressed_bytes": 17473289,
+      "interval_start_utc": "2026-11-28T01:00:00Z",
+      "interval_end_utc": "2026-11-28T02:00:00Z",
+      "source_url": "https://dumps.wikimedia.org/other/pageviews/2026/2026-11/pageviews-20261128-020000.gz",
+      "source_sha256": "a6b88da4b1f9ed938d76a3fc11435ba7ec7a690d74bce17182508f465591a900",
+      "rows": 2144746,
+      "raw_bytes": 62447773,
+      "views": 8383549,
+      "raw_sha256": "2558408c1b340ae3c56dd3dfa0944cff70beae31e96dfbfe2d1865bded2537f4",
+      "projects": {
+        "en": 940640,
+        "en.m": 1063054,
+        "fr": 57067,
+        "fr.m": 83985
+      },
+      "legacy_values": {
+        "0": 2144746
+      },
+      "invalid_utf8_titles": 0,
+      "max_line_bytes": 265,
+      "raw_key_order_inversions": 987
+    },
+    {
+      "scope": "ci",
+      "file": "data/ci/pageviews-20261128-020000.gz",
+      "compressed_sha256": "1d0cefbc96c7d6d3e720bf6efb7a82801f2c79cbefc86049bb83ea4a19a10609",
+      "compressed_bytes": 1222370,
+      "interval_start_utc": "2026-11-28T01:00:00Z",
+      "interval_end_utc": "2026-11-28T02:00:00Z",
+      "source_url": "https://dumps.wikimedia.org/other/pageviews/2026/2026-11/pageviews-20261128-020000.gz",
+      "source_sha256": "a6b88da4b1f9ed938d76a3fc11435ba7ec7a690d74bce17182508f465591a900",
+      "rows": 141052,
+      "raw_bytes": 3973495,
+      "views": 250614,
+      "raw_sha256": "ed8348ae16a73a9f0c1443cc499861c540c3ed26f99c8e96d5238aebf5238f16",
+      "projects": {
+        "fr": 57067,
+        "fr.m": 83985
+      },
+      "legacy_values": {
+        "0": 141052
+      },
+      "invalid_utf8_titles": 0,
+      "max_line_bytes": 226,
+      "raw_key_order_inversions": 6
+    }
+  ]
+}
