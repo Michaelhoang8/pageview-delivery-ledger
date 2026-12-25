@@ -7,6 +7,59 @@ let selected;
 let evidence;
 let statusTimer;
 
+const sites = {
+  en: "English",
+  "en.m": "English, phone",
+  fr: "French",
+  "fr.m": "French, phone",
+};
+const steps = {
+  accepted: "Saved",
+  staging: "Copied in",
+  validated: "Checked",
+  publishing: "Swapping",
+  published: "Live",
+  acknowledged: "Done",
+};
+const reasons = {
+  payload_and_identity_committed: "The file and its name were saved",
+  build_from_authoritative_payload: "Copied in where nobody can see it yet",
+  source_bytes_and_columns_verified: "Every line matches the file",
+  publication_intent_committed: "Wrote down that it’s about to go live",
+  complete_partition_recorded: "Everyone can see the whole hour",
+  receipt_committed_payload_released: "Receipt written, spare copy thrown out",
+};
+const failures = {
+  process_kill_after_admission: ["Killed just after saving the file"],
+  process_kill_after_stage: ["Killed after copying it in"],
+  process_kill_after_validation: ["Killed after checking it"],
+  process_kill_before_publish: ["Killed just before going live"],
+  process_kill_after_publish: ["Killed just after going live"],
+  process_kill_after_ledger_publish: ["Killed before writing the receipt"],
+  process_kill_after_ack: ["Killed right at the end"],
+  before_publish: ["Connection cut before going live"],
+  lost_publish_response: ["It worked, but the reply got lost"],
+  truncated_insert: ["Connection cut halfway through copying"],
+  atomic_equal_row_count_correction: [
+    "One count fixed while people read",
+    "Everyone saw a whole version",
+  ],
+  external_column_mutation_fails_closed: [
+    "Someone else changed the database",
+    "Noticed, and stopped",
+  ],
+  single_actual_publication_network_lost_publish_response: [
+    "Lost reply: how many times did it go in?",
+  ],
+  single_actual_publication_after_publish: [
+    "Killed after going live: how many times?",
+  ],
+  single_actual_publication_after_ledger_publish: [
+    "Killed before the receipt: how many times?",
+  ],
+  single_actual_publication_after_ack: ["Killed at the end: how many times?"],
+};
+
 function node(tag, text, className) {
   const element = document.createElement(tag);
   if (text !== undefined) element.textContent = String(text);
@@ -51,19 +104,18 @@ function renderPartitions() {
   $("#view-total").textContent = format.format(
     state.partitions.reduce((sum, p) => sum + BigInt(p.stats.views), 0n),
   );
-  $("#scope-label").textContent =
-    `${state.partitions.length} UTC intervals · source order retained`;
+  $("#scope-label").textContent = `${state.partitions.length} hours`;
   const container = $("#partitions");
   container.replaceChildren();
   for (const partition of state.partitions) {
     const block = node("article", undefined, "partition");
     block.append(node("div", partition.interval_end_utc.slice(0, 10), "date"));
     block.append(
-      node("div", `${partition.interval_end_utc.slice(11, 16)} UTC`, "hour"),
+      node("div", `${partition.interval_end_utc.slice(11, 16)}`, "hour"),
     );
-    block.append(node("span", `revision ${partition.revision}`, "badge"));
+    block.append(node("span", `Version ${partition.revision}`, "badge"));
     const stats = node("div", undefined, "stats");
-    stats.append(node("span", `${format.format(partition.stats.rows)} rows`));
+    stats.append(node("span", `${format.format(partition.stats.rows)} lines`));
     stats.append(
       node("span", `${format.format(BigInt(partition.stats.views))} views`),
     );
@@ -72,9 +124,9 @@ function renderPartitions() {
     for (const [project, count] of Object.entries(partition.stats.projects)) {
       const stripe = node("span");
       stripe.style.flex = String(count);
-      stripe.title = `${project}: ${format.format(count)} source rows`;
+      stripe.title = `${project}: ${format.format(count)} lines`;
       stripes.append(stripe);
-      legend.append(node("span", `${project} ${format.format(count)}`));
+      legend.append(node("span", `${sites[project] || project}`));
     }
     block.append(stats, stripes, legend);
     container.append(block);
@@ -110,7 +162,14 @@ function showDelivery(key) {
   const detail = $("#detail");
   detail.replaceChildren();
   const head = node("div", undefined, "detail-head");
-  head.append(node("h2", delivery.key), node("span", delivery.state, "badge"));
+  head.append(
+    node("h2", delivery.key),
+    node(
+      "span",
+      delivery.state === "acknowledged" ? "All done" : delivery.state,
+      "badge",
+    ),
+  );
   const timeline = node("ol", undefined, "timeline");
   const events = state.audit.filter((event) => event.delivery_key === key);
   for (const phase of [
@@ -124,7 +183,7 @@ function showDelivery(key) {
     timeline.append(
       node(
         "li",
-        phase,
+        steps[phase],
         events.some((event) => event.to === phase) ? "done" : "",
       ),
     );
@@ -132,36 +191,32 @@ function showDelivery(key) {
   const integrity = node("dl", undefined, "integrity");
   pair(
     integrity,
-    "Raw SHA-256",
-    delivery.stats.raw_sha256 || "Pending validation",
+    "Fingerprint of the data",
+    delivery.stats.raw_sha256 || "Not checked yet",
   );
-  pair(integrity, "Gzip SHA-256", delivery.compressed_sha256);
+  pair(integrity, "Fingerprint of the file", delivery.compressed_sha256);
   pair(
     integrity,
-    "Source bytes",
-    `${format.format(delivery.stats.raw_bytes)} · ${format.format(delivery.stats.rows)} exact rows`,
+    "Size",
+    `${format.format(delivery.stats.raw_bytes)} bytes, ${format.format(delivery.stats.rows)} lines`,
   );
-  pair(
-    integrity,
-    "Revision",
-    `${delivery.expected_revision} → ${delivery.revision}`,
-  );
-  pair(integrity, "Stage builds", delivery.attempts);
-  if (delivery.error) pair(integrity, "Last failure", delivery.error);
+  pair(integrity, "Version", delivery.revision);
+  pair(integrity, "Tries", delivery.attempts);
+  if (delivery.error) pair(integrity, "What went wrong", delivery.error);
   const rows = events.map((event) => [
     event.at_utc.slice(11, 23),
-    event.to,
-    event.reason.replaceAll("_", " "),
+    steps[event.to] || event.to,
+    reasons[event.reason] || event.reason.replaceAll("_", " "),
   ]);
   detail.append(
     head,
     timeline,
     integrity,
-    table(["UTC", "State", "Durable event"], rows),
+    table(["Time (UTC)", "Step", "What happened"], rows),
   );
   const actions = node("div", undefined, "detail-actions");
   if (delivery.receipt) {
-    const download = node("button", "Export receipt");
+    const download = node("button", "Save receipt");
     download.addEventListener("click", () => {
       const blob = new Blob(
         [JSON.stringify(delivery.receipt, null, 2) + "\n"],
@@ -176,14 +231,14 @@ function showDelivery(key) {
     });
     actions.append(download);
   } else if (delivery.state !== "rejected") {
-    const retry = node("button", "Retry pending deliveries");
+    const retry = node("button", "Try again");
     retry.addEventListener("click", async () => {
       try {
         await api(`/api/retry/${encodeURIComponent(key)}`, {
           method: "POST",
           headers: { "X-Ledger-Token": state.token },
         });
-        announce("Durable work queued for another attempt");
+        announce("Trying again");
         await refresh();
       } catch (error) {
         announce(error.message);
@@ -197,9 +252,9 @@ function showDelivery(key) {
 async function refresh() {
   try {
     state = await api("/api/state");
-    $("#connection").textContent = "ledger connected";
+    $("#connection").textContent = "Connected";
     renderPartitions();
-    $("#batch-count").textContent = `${state.deliveries.length} records`;
+    $("#batch-count").textContent = state.deliveries.length;
     const batches = $("#batches");
     batches.replaceChildren();
     for (const delivery of [...state.deliveries].reverse()) {
@@ -208,8 +263,8 @@ async function refresh() {
       button.append(node("strong", delivery.key));
       const meta = node("div", undefined, "batch-meta");
       meta.append(
-        node("span", delivery.state),
-        node("span", `revision ${delivery.revision}`),
+        node("span", steps[delivery.state] || delivery.state),
+        node("span", `Version ${delivery.revision}`),
       );
       button.append(meta);
       button.addEventListener("click", () => showDelivery(delivery.key));
@@ -218,9 +273,9 @@ async function refresh() {
     if (state.deliveries.length)
       showDelivery(selected || state.deliveries.at(-1).key);
     $("#spool").textContent =
-      `${state.usage.pending}/4 pending · ${(state.usage.spool_bytes / 1048576).toFixed(2)}/96 MiB retained spool · ${state.usage.audit_entries}/4096 audit entries`;
+      `${state.usage.pending || "Nothing"} waiting to go in. ${state.usage.audit_entries} steps written down.`;
   } catch (error) {
-    $("#connection").textContent = "unavailable";
+    $("#connection").textContent = "Can’t reach the program";
     announce(error.message);
   }
 }
@@ -244,10 +299,10 @@ async function runQuery(event) {
   try {
     const result = await api(`/api/query?${params}`);
     const target = $("#query-results");
-    target.replaceChildren(node("h2", `${result.rows.length} hourly results`));
+    target.replaceChildren(node("h2", `${result.rows.length} hours found`));
     target.append(
       table(
-        ["Interval end (UTC)", "Views", "Revision", "Delivery"],
+        ["Hour ending (UTC)", "Views", "Version", "Came in as"],
         result.rows.map((row) => [
           row.interval_end,
           format.format(BigInt(row.views)),
@@ -256,13 +311,8 @@ async function runQuery(event) {
         ]),
       ),
     );
-    target.append(
-      node(
-        "p",
-        `${result.wall_ms.toFixed(2)} ms server wall time · live ClickHouse query`,
-      ),
-    );
-    $("#query-hex").textContent = `Exact title token bytes: ${hex}`;
+    target.append(node("p", `Took ${result.wall_ms.toFixed(1)} ms.`));
+    $("#query-hex").textContent = `Page name as sent: ${hex}`;
   } catch (error) {
     announce(error.message);
   }
@@ -296,7 +346,7 @@ function renderBenchmarks(report) {
       fill.style.width = `${(values[index] / max) * 100}%`;
       track.append(fill);
       bar.append(
-        node("span", name === "pageviews" ? "title key" : "ordinal"),
+        node("span", name === "pageviews" ? "Sorted" : "As it came"),
         track,
         node("b", format.format(values[index])),
       );
@@ -305,31 +355,39 @@ function renderBenchmarks(report) {
     const timings = node("div", undefined, "bench-numbers");
     for (const measurement of Object.values(item.measurements))
       timings.append(
-        node("div", `${measurement.median_wall_ms.toFixed(2)} ms median`),
+        node("div", `${measurement.median_wall_ms.toFixed(1)} ms`),
       );
     const details = node("details");
-    details.append(node("summary", "Inspect actual query plans"));
+    details.append(node("summary", "How the database found it"));
     for (const [name, measurement] of Object.entries(item.measurements))
-      details.append(node("pre", `${name}\n${measurement.explain_indexes}`));
+      details.append(
+        node(
+          "pre",
+          `${name === "pageviews" ? "Sorted by page name" : "In the order it came"}\n${measurement.explain_indexes}`,
+        ),
+      );
     row.append(title, bars, timings, details);
     target.append(row);
   }
 }
 
 function renderFailures(report) {
-  $("#check-count").textContent = `${report.passed} executed checks`;
+  $("#check-count").textContent = `${report.passed} checks passed`;
   const target = $("#failure-list");
   for (const check of report.checks) {
     const row = node("div", undefined, "failure-row");
     const detail =
       check.successful_replace_queries !== undefined
-        ? `${check.successful_replace_queries} successful REPLACE in query_log`
+        ? "Went in once, by the database’s own log"
         : check.receipt
-          ? `Recovered receipt · ${format.format(check.receipt.rows)} rows`
-          : check.error || "Exact content assertions passed";
+          ? `All ${format.format(check.receipt.rows)} lines there`
+          : failures[check.case]?.[1] || check.error || "Matched exactly";
     row.append(
       node("span", "✓", "check-dot"),
-      node("strong", check.case.replaceAll("_", " ")),
+      node(
+        "strong",
+        failures[check.case]?.[0] || check.case.replaceAll("_", " "),
+      ),
       node("small", detail),
     );
     target.append(row);
@@ -338,11 +396,11 @@ function renderFailures(report) {
     (check) => check.case === "atomic_equal_row_count_correction",
   );
   const proof = $("#reader-proof");
-  proof.append(node("h2", "Concurrent reader snapshots"));
+  proof.append(node("h2", "Reading while it changes"));
   proof.append(
     node(
       "p",
-      `${correction.samples.length} actual SELECTs · identical row counts · two complete content hashes`,
+      `One count was corrected while the hour was read ${correction.samples.length} times. Each bar is one read: pale got the old version, pink got the new one.`,
       "note",
     ),
   );
@@ -359,11 +417,7 @@ function renderFailures(report) {
   proof.append(
     samples,
     hashes,
-    node(
-      "p",
-      "Each sample hashes one source-ordered SELECT. No empty or mixed-content result was observed in this run.",
-      "note",
-    ),
+    node("p", "Nobody saw an empty hour, or half of each.", "note"),
   );
 }
 
@@ -371,7 +425,7 @@ $("#delivery-form").addEventListener("submit", async (event) => {
   event.preventDefault();
   const file = $("#batch-file").files[0];
   if (!file || file.size > 24 * 1048576) {
-    announce("Choose a gzip file no larger than 24 MiB");
+    announce("Choose a .gz file up to 24 MB");
     return;
   }
   const button = event.target.querySelector("button");
@@ -390,7 +444,7 @@ $("#delivery-form").addEventListener("submit", async (event) => {
     });
     selected = result.delivery.key;
     $("#delivery-result").textContent =
-      `${result.replayed ? "Existing identity" : "Durably admitted"}: ${result.delivery.key}. Processing continues if this page closes.`;
+      `${result.replayed ? "Already had it" : "Saved"}: ${result.delivery.key}. You can close this page.`;
     await refresh();
     setTimeout(refresh, 1000);
   } catch (error) {
@@ -408,7 +462,7 @@ async function boot() {
     $("#benchmark").append(
       node(
         "p",
-        "Run the reconciliation script to retain measured query evidence.",
+        "No timings saved yet. Run scripts/reconcile.py to make some.",
         "empty",
       ),
     );
@@ -418,7 +472,11 @@ async function boot() {
     renderFailures(await api("/api/evidence/failure-qualification.json"));
   } catch {
     $("#failure-list").append(
-      node("p", "No retained failure run is available.", "empty"),
+      node(
+        "p",
+        "No failure runs saved yet. Run scripts/qualify.py to make some.",
+        "empty",
+      ),
     );
   }
 }

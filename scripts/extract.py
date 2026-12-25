@@ -10,7 +10,9 @@ import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
 PROJECTS = {"full": {b"en", b"en.m", b"fr", b"fr.m"}, "ci": {b"fr", b"fr.m"}}
-USER_AGENT = "PortfolioDatasetResearch/1.0 (https://github.com/Michaelhoang8)"
+USER_AGENT = (
+    "PageviewDeliveryLedger/1.0 (https://github.com/Michaelhoang8/pageview-delivery-ledger)"
+)
 
 
 def sha(path):

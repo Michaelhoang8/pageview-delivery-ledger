@@ -29,7 +29,7 @@ while another test is using this owned service.
 
 The UI accepts a gzip body, immutable key, UTC interval end, and expected current
 revision. HTTP 202 means the body and identity were durably admitted, not that
-publication has completed. Poll Publications for acknowledged/rejected status.
+publication has completed. Watch "Every hour" for when it is done or turned away.
 An accepted request continues processing if its HTTP client disconnects.
 
 For an offline CLI delivery:
@@ -80,7 +80,7 @@ is desired.
 
 Run the commands in README, plus `npm ci --ignore-scripts` and
 `npm run format:check`. `scripts/verify_browser.py` starts and stops its own
-preview and produces screenshots, a genuine MP4 and the assertion report.
+preview and writes screenshots, a recording and its report to `runtime/`.
 `scripts/verify_http.py` uses a separate database/ledger and cleans up its owned
 server processes. The UI's measured-query evidence is a retained experiment;
 the query form itself runs a live bounded ClickHouse query.

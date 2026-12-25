@@ -34,7 +34,7 @@ def main():
             (evidence_dir / name).write_bytes((ROOT / "evidence" / name).read_bytes())
     else:
         evidence_dir = ROOT / "evidence"
-    captures = ROOT / "evidence/screenshots"
+    captures = ROOT / "runtime/screenshots"
     captures.mkdir(parents=True, exist_ok=True)
     videos = ROOT / "runtime/browser-video"
     videos.mkdir(parents=True, exist_ok=True)
@@ -136,13 +136,13 @@ def main():
             expect(page.locator(".timeline .done")).to_have_count(6)
             check("all_six_durable_transitions_visible")
             with page.expect_download() as download_event:
-                page.get_by_role("button", name="Export receipt").click()
+                page.get_by_role("button", name="Save receipt").click()
             download = download_event.value
             assert download.failure() is None
             downloaded = Path(download.path()).read_bytes()
             check("actual_browser_download_bytes_equal_receipt", json.loads(downloaded) == first)
             capture(page, "receipt-history")
-            page.get_by_role("button", name="Query inspector", exact=True).click()
+            page.get_by_role("button", name="Look up a page", exact=True).click()
             chosen = next(
                 (
                     case
@@ -153,9 +153,9 @@ def main():
             )
             page.locator("#project").select_option(chosen["project"])
             page.locator("#title-token").fill(chosen["title_display"])
-            page.get_by_role("button", name="Run query", exact=True).click()
+            page.get_by_role("button", name="Look up", exact=True).click()
             expect(page.locator("#query-results h2")).to_have_text(
-                f"{len(chosen['expected'])} hourly results"
+                f"{len(chosen['expected'])} hours found"
             )
             check("live_exact_title_query_rows")
             actual_values = page.locator(
@@ -179,11 +179,11 @@ def main():
             page.locator(".bench-row").first.scroll_into_view_if_needed()
             capture(page, "query-plan", full=False)
             page.locator("#title-token").fill("__ledger_missing_browser_check__")
-            page.get_by_role("button", name="Run query", exact=True).click()
-            expect(page.locator("#query-results h2")).to_have_text("0 hourly results")
+            page.get_by_role("button", name="Look up", exact=True).click()
+            expect(page.locator("#query-results h2")).to_have_text("0 hours found")
             check("missing_title_has_no_fabricated_results")
-            page.get_by_role("button", name="Recovery checks", exact=True).click()
-            expect(page.locator("#check-count")).to_have_text("16 executed checks")
+            page.get_by_role("button", name="When things break", exact=True).click()
+            expect(page.locator("#check-count")).to_have_text("16 checks passed")
             check("executed_failure_checks_visible")
             check(
                 "equal_row_count_reader_samples_visible",
@@ -198,7 +198,7 @@ def main():
             page.locator("#reader-proof").scroll_into_view_if_needed()
             page.wait_for_timeout(1100)
             capture(page, "concurrent-readers", full=False)
-            page.get_by_role("button", name="Submit batch", exact=True).click()
+            page.get_by_role("button", name="Add an hour", exact=True).click()
             page.locator("#batch-file").set_input_files(str(ROOT / report["hours"][0]["source"]))
             page.locator("#delivery-key").fill(first["key"])
             page.locator("#delivery-end").fill(first["interval_end_utc"])
@@ -207,13 +207,13 @@ def main():
                 lambda response: response.url.endswith("/api/deliver")
                 and response.request.method == "POST"
             ) as submitted:
-                page.get_by_role("button", name="Admit delivery", exact=True).click()
+                page.get_by_role("button", name="Add it", exact=True).click()
             response = submitted.value
             check(
                 "actual_browser_gzip_replay_accepted",
                 response.status == 202,
             )
-            expect(page.locator("#delivery-result")).to_contain_text("Existing identity")
+            expect(page.locator("#delivery-result")).to_contain_text("Already had it")
             replay_state = page.request.get(BASE + "/api/state").json()
             check(
                 "browser_replay_retains_original_receipt",
@@ -221,8 +221,8 @@ def main():
                 == first,
             )
             capture(page, "replay-admission")
-            page.get_by_role("button", name="Publications", exact=True).click()
-            page.get_by_role("button", name="Refresh ledger", exact=True).click()
+            page.get_by_role("button", name="Every hour", exact=True).click()
+            page.get_by_role("button", name="Refresh", exact=True).click()
             expect(page.locator(".batch")).to_have_count(3)
             check("replay_adds_no_delivery_or_revision")
             await_state = page.request.get(BASE + "/api/state").json()
@@ -261,16 +261,16 @@ def main():
                 )
                 mobile_page = mobile.new_page()
                 mobile_page.goto(BASE, wait_until="networkidle")
-                for name in ("Publications", "Query inspector", "Recovery checks", "Submit batch"):
+                for name in ("Every hour", "Look up a page", "When things break", "Add an hour"):
                     mobile_page.get_by_role("button", name=name, exact=True).click()
                     check_layout(
                         mobile_page,
                         f"{width}px_{name}_no_horizontal_overflow",
                     )
-                mobile_page.get_by_role("button", name="Publications", exact=True).click()
+                mobile_page.get_by_role("button", name="Every hour", exact=True).click()
                 if width == 390:
                     capture(mobile_page, "mobile-publications")
-                    mobile_page.get_by_role("button", name="Query inspector", exact=True).click()
+                    mobile_page.get_by_role("button", name="Look up a page", exact=True).click()
                     capture(mobile_page, "mobile-query", full=False)
                 mobile.close()
             # Retain the actual Linux CI case that exposed the fixed-pixel strip
@@ -301,18 +301,28 @@ def main():
                 )
                 dense_page = dense.new_page()
                 dense_page.goto(BASE, wait_until="networkidle")
-                dense_page.get_by_role("button", name="Recovery checks", exact=True).click()
+                dense_page.get_by_role("button", name="When things break", exact=True).click()
                 check(
                     f"density_{sample_count}_all_sample_elements_preserved",
                     dense_page.locator(".reader-samples span").count() == sample_count,
                 )
                 check_layout(dense_page, f"390px_density_{sample_count}_no_horizontal_overflow")
                 dense.close()
+            fingers = browser.new_context(
+                viewport={"width": 390, "height": 844}, reduced_motion="reduce"
+            )
+            fingers_page = fingers.new_page()
+            fingers_page.on("pageerror", lambda error: errors.append(str(error)))
+            fingers_page.goto(BASE + "/fingers", wait_until="networkidle")
+            fingers_page.locator("#fingers").fill("5")
+            expect(fingers_page.locator("#guess .yes")).to_have_count(10)
+            check_layout(fingers_page, "390px_fingers_no_horizontal_overflow")
+            fingers.close()
             assert not errors, errors
             check("zero_unexpected_browser_errors")
             browser_version = browser.version
             browser.close()
-        destination = ROOT / "evidence/walkthrough.mp4"
+        destination = ROOT / "runtime/walkthrough.mp4"
         subprocess.run(
             [
                 "ffmpeg",
@@ -363,13 +373,13 @@ def main():
             "layout_measurements": layout_measurements,
             "screenshots": screenshots,
             "recording": {
-                "file": "evidence/walkthrough.mp4",
+                "file": "runtime/walkthrough.mp4",
                 "duration_seconds": duration,
                 "sha256": hashlib.sha256(destination.read_bytes()).hexdigest(),
                 "description": "Actual automated browser interaction with live local Go and ClickHouse; no composited or generated screens.",
             },
         }
-        (ROOT / "evidence/browser-validation.json").write_text(
+        (ROOT / "runtime/browser-validation.json").write_text(
             json.dumps(output_report, indent=2) + "\n", encoding="utf-8", newline="\n"
         )
         print("PASS", len(checks), "actual browser checks; recording", duration, "seconds")

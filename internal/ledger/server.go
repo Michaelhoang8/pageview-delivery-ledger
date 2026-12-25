@@ -17,6 +17,8 @@ import (
 	"strconv"
 	"strings"
 	"time"
+
+	"github.com/Michaelhoang8/pageview-delivery-ledger/fingers"
 )
 
 //go:embed web/*
@@ -238,6 +240,13 @@ func (s *Server) get(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		http.ServeFile(w, r, path)
+	case "/fingers":
+		// One self-contained file: its own script, style, fonts and data, and nothing from anywhere else.
+		w.Header().Set("Content-Security-Policy", "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; frame-ancestors 'none'; base-uri 'none'; form-action 'none'")
+		http.ServeFileFS(w, r, fingers.Files, "index.html")
+	case "/Rammetto.woff2", "/Manrope.woff2":
+		w.Header().Set("Content-Type", "font/woff2")
+		http.ServeFileFS(w, r, fingers.Files, "page"+r.URL.Path)
 	case "/", "/app.js", "/style.css":
 		sub, _ := fs.Sub(assets, "web")
 		http.FileServer(http.FS(sub)).ServeHTTP(w, r)

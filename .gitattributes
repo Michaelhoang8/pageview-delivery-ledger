@@ -5,3 +5,6 @@ vendor/** -text
 *.gz binary
 *.png binary
 *.mp4 binary
+*.woff2 binary
+*.webp binary
+*OFL.txt -text -whitespace

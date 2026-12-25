@@ -46,14 +46,24 @@ the publisher's actual order.
 - Official ClickHouse 26.8.50.9 image pinned in compose.yaml to
   `sha256:14537a5967d3db76ad06f7ba1ac07fff71c7f3578e837c91e92aacf4327caa00`.
   [Official release](https://github.com/ClickHouse/ClickHouse/releases/tag/v26.8.50.9-lts).
-- Chromium 145.0.7632.6 through Playwright 1.58.0; actual capture metadata in
-  evidence/browser-validation.json. MP4 transcodes the browser's recorded WebM;
+- Chromium 145.0.7632.6 through Playwright 1.58.0; the browser check
+  writes its report to runtime/browser-validation.json. MP4 transcodes the browser's recorded WebM;
   no generated or composited UI frames are used.
 - Controlled failures use the first 2,000 rows from committed extracts. One
   deliberate first-row count increment tests equal-row-count corrections. It
   is not described as a real publisher change. Hostile HTML-looking title text
   is a browser-only response fixture, never added to source datasets.
 
-The final SHA-256 inventory is `evidence/artifact-manifest.json`. It binds original
-source, dependency notices, docs, committed data and captured evidence. It does
-not establish a signed supply chain or attest to another machine's execution.
+## Counting on your fingers
+
+`fingers/results.json` is written by `go run ./cmd/fingers` from the same three
+hours. Phone and desktop views of a page are added together. Front pages, search
+and other pages that aren't articles are left out, which leaves 24,518,660 views
+of 3,069,818 pages. The files only give hourly totals, so the views are put in a
+row and shuffled with a fixed seed. The animated hands use the first 20,000 of
+them, minus some adult and upsetting titles; every other figure uses them all.
+
+- Finger counting: Metwally, Agrawal and El Abbadi, "Efficient Computation of
+  Frequent and Top-k Elements in Data Streams", 2005 (Space-Saving).
+- Coin flips: Flajolet, Fusy, Gandouet and Meunier, "HyperLogLog", 2007.
+- Fonts: Rammetto One and Manrope, SIL Open Font License, texts in `fingers/page`.

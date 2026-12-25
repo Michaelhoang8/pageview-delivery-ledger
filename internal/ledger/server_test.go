@@ -195,3 +195,18 @@ func TestClickHouseAggregateRequiresOneCompleteJSONValue(t *testing.T) {
 		})
 	}
 }
+
+func TestTheFingersPageComesWithItsOwnClosedPolicy(t *testing.T) {
+	app := testApp(t)
+	page := callApp(app, "GET", "/fingers", nil, nil)
+	if page.Code != 200 || !strings.Contains(page.Body.String(), "Ten fingers") || !strings.HasPrefix(page.Header().Get("Content-Security-Policy"), "default-src 'none'") {
+		t.Fatal(page.Code, page.Header())
+	}
+	font := callApp(app, "GET", "/Rammetto.woff2", nil, nil)
+	if font.Code != 200 || font.Header().Get("Content-Type") != "font/woff2" {
+		t.Fatal(font.Code, font.Header())
+	}
+	if other := callApp(app, "GET", "/page.js", nil, nil); other.Code != 404 {
+		t.Fatal(other.Code)
+	}
+}

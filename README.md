@@ -1,64 +1,39 @@
-# Pageview Delivery Ledger
+# Counted once
 
-A Go delivery service that publishes complete hourly partitions to ClickHouse,
-survives lost acknowledgments, and preserves the original source bytes for
-independent reconciliation.
+Which Wikipedia pages were read the most on one night in November? There are three million to keep track of. This tries it with ten fingers.
 
-![Hourly Wikipedia pageview publications and one batch's delivery timeline](evidence/screenshots/readme-hero.png)
+![Two big green hands with a Wikipedia page written on each finger. New pages keep taking over the finger with the smallest count](docs/images/fingers.webp)
 
-<sub>[Full screen](evidence/screenshots/publications.png)</sub>
+**Try it:** download [`fingers/index.html`](fingers/index.html) and open it. It’s one file and works offline.
 
-The retained run uses **6,557,898 real Wikimedia aggregate pageview rows** across
-three hours and four site projects. Python independently reconciles all
-**25,578,375 pageviews**, per-project totals, and source-ordered export SHA-256
-hashes. The database was killed and restarted against its existing volume before
-the exports were checked.
+The rule: one finger per page, and when they’re all busy, a new page takes over the finger with the smallest count. With ten fingers the list is nonsense. Then you grow some more.
 
-## What is implemented
+| Fingers | Of the real top ten | Off by, at most |
+| --- | --- | --- |
+| 10 | 0 right | 2,451,866 |
+| 1,000 | 4 right | 24,518 |
+| **3,000** | **all 10, every count exact** | 8,172 |
 
-- Durable bbolt admission: received-byte identity, same-key conflict detection,
-  revision preconditions, bounded pending work and payload retention.
-- A real ClickHouse stage → validate → replace → acknowledge protocol. SQL checks
-  keys, ordinals and parsed values; an ordered export checks the exact raw hash.
-- Seven actual process-kill boundaries, three HTTP failure drills, lost-response
-  reconciliation, external-drift refusal and an equal-row-count correction read
-  concurrently by real database queries.
-- An inspection UI with receipt downloads, durable transitions, bounded exact
-  title queries, actual EXPLAIN plans and recorded failure evidence.
-- Repeatable query experiments over identical rows and answers, plus a Python
-  oracle, corruption regressions, race tests and real browser checks.
+So 3,000 counters do the work of 3,069,818. That’s about 1 for every 1,000 pages, and the count can never come out too low. This is how trending lists and traffic alarms keep up without remembering everything.
 
-**The publication guarantee has a specific boundary:** one authoritative ledger
-and exclusive writer ownership of its ClickHouse database. bbolt locks one file;
-it does not coordinate two independent ledgers targeting the same database.
-The protocol is not distributed consensus, a cross-database transaction, or an
-unlimited "exactly once" guarantee. See [architecture](docs/ARCHITECTURE.md).
+There’s a second trick for counting how many *different* pages went by. It uses 1,024 bytes, and guesses 3,078,320 when the answer is 3,069,818.
 
-## Inspect the evidence
+## Getting the data in, exactly once
 
-| Evidence | What it contains |
-|---|---|
-| [Full reconciliation](evidence/full-reconciliation.json) | All source hashes, per-project arithmetic, durable receipts, restart and 126 measured queries |
-| [Failure qualification](evidence/failure-qualification.json) | 16 actual failure, reader and query-log assertions |
-| [HTTP validation](evidence/http-validation.json) | 23 actual API checks, concurrent replay, disconnected producer and reload |
-| [Browser validation](evidence/browser-validation.json) | 35 checks, real receipt bytes, XSS fixture, responsive views and dense-reader regression |
-| [Go validation](evidence/go-validation.json) | Actual test names, race-detector environment and vet result |
-| [Screenshots](evidence/screenshots/) · [recording](evidence/walkthrough.mp4) | Real local application captures; the video is an automated interaction recording |
+The other half is a Go program that loads each hour of page views into a ClickHouse database. Things go wrong when you move data: the power goes, the connection drops, a reply gets lost and you don’t know if it worked. This gets every hour in once, whole, whatever happens.
 
-![Exact title query and measured read counts](evidence/screenshots/query-inspector.png)
+![Three hours of Wikipedia page views, and the six steps one of them went through to get in](docs/images/hours.webp)
 
-For the retained English `Main_Page` query, title-key sorting read **24,576 rows**
-versus **6,557,898** in the ordinal baseline. Seven alternating warm runs produced
-local wall-time medians of **6.34 ms** and **113.17 ms**. Both result caching and
-query-condition caching were disabled; filesystem and mark caches remained warm.
-These are measurements on this two-CPU local container, not a throughput promise.
-[The cache confound discovered during the experiment](docs/RESULTS.md) is retained.
+- **It was really killed.** Seven times, at every awkward moment, plus three cut connections. Each time it picked up where it left off with all its lines there, once.
+- **Nobody sees half an hour of data.** One count was corrected while other programs read the same hour 57 times. Each got the old version or the new one, never a mix.
+- **It’s checked against the source.** 6,557,898 lines and 25,578,375 views, added up again by a separate Python program, down to a fingerprint of every byte.
+- **Looking up a page reads 24,576 lines instead of 6.5 million,** because the data is sorted by page name. That took 6 ms instead of 113.
 
-## Run locally
+![The checks where the program was killed or cut off, and a strip showing every reader getting a whole version](docs/images/breaks.webp)
 
-Requirements: Go 1.27.4, Python 3.13, Docker Compose, approximately 2 GiB available
-for the ClickHouse container. Original Go dependencies are vendored. Browser QA
-also uses Node 22, Playwright 1.58.0 and ffmpeg.
+## Run it
+
+You need Go 1.27.4, Python 3.13 and Docker.
 
 ```sh
 docker compose up -d --wait
@@ -68,37 +43,30 @@ python scripts/qualify.py --binary runtime/ledger
 python scripts/preview.py --scope ci --binary runtime/ledger
 ```
 
-Open **http://127.0.0.1:8857**. On Windows build `runtime/ledger.exe`; the scripts
-default to that filename, so the `--binary` arguments can be omitted. CI uses all
-560,376 French-site rows from the same three source hours. Use `--scope full` for
-the complete four-project run; add `--restart-container` to exercise the owned
-database's forced restart. The data is already included, so ordinary validation
-does not contact Wikimedia.
+Then open http://127.0.0.1:8857. That loads the French pages only; `--scope full` loads everything. On Windows, name the program `runtime/ledger.exe` and leave out `--binary`.
+
+To do the finger counting again from the raw files, which takes about a minute: `go run -mod=vendor ./cmd/fingers`
+
+<details>
+<summary><b>Good to know</b></summary>
+
+- These are page views, not people.
+- The files only say how many views each page got each hour, so the order they arrive in is shuffled. A different order can change the list when there are too few fingers.
+- “Exactly once” holds while one copy of the program is in charge of its database. Two copies writing to the same one is not covered.
+- The timings are from one computer with the data already warm in memory.
+- More: [how it’s built](docs/ARCHITECTURE.md), [what was measured](docs/RESULTS.md), [what was checked](docs/VALIDATION.md), [how to run it](docs/RUNBOOK.md), [what it guards against](docs/THREAT-MODEL.md), [where the data comes from](docs/PROVENANCE.md).
+
+</details>
+
+## Checking it
 
 ```sh
-go test -mod=vendor -race -count=1 ./...
-go vet -mod=vendor ./...
+go test -mod=vendor -race ./...
+node --test fingers/count.test.js
 python scripts/verify_retained.py
-python -m unittest discover -s scripts -p 'test_*.py' -v
-python scripts/verify_http.py --binary runtime/ledger
-python -m pip install -r requirements-dev.txt
-python -m playwright install chromium
-python scripts/verify_browser.py --scope ci --binary runtime/ledger
+python -m unittest discover -s scripts
 ```
 
-[Runbook](docs/RUNBOOK.md) covers corrections, retry, cleanup, capacity and shutdown.
-[Threat model](docs/THREAT-MODEL.md) explains the loopback development profile.
- gives a conversational explanation grounded
-in the code and retained results.
+The finger counting is written in Go and again in JavaScript, and both have to give the same answer.
 
-## Source boundaries
-
-The CC0 extracts preserve `en`, `en.m`, `fr` and `fr.m` separately. Filenames mark
-the **end** of the UTC hour: the three files cover 2026-11-27 23:00 through
-2026-11-28 02:00 UTC. Counts are pageviews, not unique people. `.m` identifies a
-mobile site domain; it does not establish device type or mobile-app activity.
-Title tokens are retained without decoding or unquoting. The fourth source field
-is retained as a legacy placeholder, not treated as bandwidth.
-
-[Provenance](docs/PROVENANCE.md) · [data license](data/LICENSE.md) ·
-[original code license](LICENSE).
+Code: [MIT](LICENSE). Page views: [Wikimedia Foundation](https://dumps.wikimedia.org/other/pageviews/readme.html), [CC0](data/LICENSE.md). Fonts are under the SIL Open Font License.

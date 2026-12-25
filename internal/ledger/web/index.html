@@ -3,182 +3,152 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Pageview delivery ledger</title>
+    <title>Every hour, counted once</title>
     <link rel="stylesheet" href="/style.css" />
     <script src="/app.js" defer></script>
   </head>
   <body>
     <header>
-      <a class="brand" href="/">P<span>V</span><b>Delivery ledger</b></a>
-      <div class="origin">
-        <i></i> Local ClickHouse <span id="connection">connecting</span>
-      </div>
+      <a class="brand" href="/">Counted once</a>
+      <nav aria-label="Pages">
+        <button class="active" data-view="deliveries">Every hour</button
+        ><button data-view="queries">Look up a page</button
+        ><button data-view="failures">When things break</button
+        ><button data-view="admission">Add an hour</button
+        ><a href="/fingers">Count on your fingers</a>
+      </nav>
+      <span id="connection">Connecting</span>
     </header>
     <main>
-      <nav aria-label="Views">
-        <button class="active" data-view="deliveries">Publications</button
-        ><button data-view="queries">Query inspector</button
-        ><button data-view="failures">Recovery checks</button
-        ><button data-view="admission">Submit batch</button>
-      </nav>
       <section id="deliveries" class="view active">
         <div class="section-heading">
-          <div>
-            <p class="eyebrow">Wikimedia · CC0 · observed source data</p>
-            <h1>Hourly publications</h1>
-          </div>
-          <button id="refresh">Refresh ledger</button>
+          <h1>Three hours of Wikipedia</h1>
+          <button id="refresh">Refresh</button>
         </div>
         <div class="summary-line">
-          <strong id="row-total">—</strong><span>published rows</span
-          ><strong id="view-total">—</strong><span>aggregate pageviews</span
+          <span><strong id="view-total">0</strong> page views</span
+          ><span><strong id="row-total">0</strong> lines of data</span
           ><span id="scope-label"></span>
         </div>
-        <p class="note">
-          Times mark the end of each UTC hour. Mobile site domains remain
-          separate; these counts do not identify people.
-        </p>
         <div id="partitions" class="partition-list"></div>
+        <p class="note">
+          The time shown is the end of each UTC hour. These are page views; they
+          do not identify people. Phone and desktop sites are kept apart.
+        </p>
         <div class="ledger-layout">
           <section class="batch-list">
-            <h2>Delivery history <span id="batch-count"></span></h2>
+            <h2>How each one got in <span id="batch-count"></span></h2>
             <div id="batches"></div>
           </section>
           <section class="detail" id="detail">
-            <p>Select a delivery to inspect its durable transitions.</p>
+            <p>Pick an hour to see every step it went through.</p>
           </section>
         </div>
-        <footer>
-          <span id="spool"></span
-          ><span>Single host writer · atomic replacement per hour</span>
-        </footer>
+        <footer><span id="spool"></span></footer>
       </section>
       <section id="queries" class="view">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">Exact title bytes · parameterized SQL</p>
-            <h1>Query inspector</h1>
-          </div>
-          <span class="small-label">24-hour range limit</span>
-        </div>
+        <div class="section-heading"><h1>Look up a page</h1></div>
         <div class="query-layout">
           <form id="query-form">
             <label
-              >Project<select id="project">
-                <option>en</option>
-                <option>en.m</option>
-                <option>fr</option>
-                <option>fr.m</option>
+              >Which Wikipedia<select id="project">
+                <option value="en">English, desktop</option>
+                <option value="en.m">English, phone</option>
+                <option value="fr">French, desktop</option>
+                <option value="fr.m">French, phone</option>
               </select></label
             ><label
-              >Page title token<input
+              >Page name, with underscores<input
                 id="title-token"
                 value="Main_Page"
                 required
                 maxlength="4096" /></label
             ><label
-              >Interval start (UTC)<input
+              >From (UTC)<input
                 id="query-from"
                 value="2026-11-27T23:00:00Z"
                 required /></label
             ><label
-              >Interval end (UTC)<input
+              >To (UTC), up to 24 hours<input
                 id="query-to"
                 value="2026-11-28T02:00:00Z"
                 required /></label
-            ><button type="submit" class="primary">Run query</button>
-            <p class="note">
-              Title tokens are sent as UTF-8 hex. Publisher quotes and
-              underscores are preserved.
-            </p>
+            ><button type="submit" class="primary">Look up</button>
           </form>
           <section>
             <div id="query-results" class="query-results">
-              <p>Select a retained query below or enter an exact title.</p>
+              <p>Type a page name, or pick one from the list below.</p>
             </div>
             <div id="query-hex" class="hash-line"></div>
           </section>
         </div>
         <div class="section-heading compact">
-          <h2>Measured sort layouts</h2>
-          <span class="small-label"
-            >Actual EXPLAIN + query_log · warm local runs</span
-          >
+          <h2>Why sorting matters</h2>
         </div>
+        <p class="note">
+          The same data stored two ways. Sorted by page name, the database can
+          jump to the right spot. In the order it arrived, it has to read nearly
+          everything.
+        </p>
         <div id="benchmark"></div>
       </section>
       <section id="failures" class="view">
         <div class="section-heading">
-          <div>
-            <p class="eyebrow">Actual processes and loopback HTTP faults</p>
-            <h1>Recovery checks</h1>
-          </div>
+          <h1>When things break</h1>
           <span id="check-count" class="badge"></span>
         </div>
         <p class="note">
-          Controlled failure fixtures use 2,000 source rows. The correction
-          changes one count for testing; it is not a publisher revision.
+          The program was really killed, and its connection really cut, at every
+          awkward moment. Each time it picked up where it left off without
+          losing or repeating anything. These runs use 2,000 real lines.
         </p>
         <div id="failure-list"></div>
         <div id="reader-proof"></div>
       </section>
       <section id="admission" class="view">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">Durable admission · bounded local spool</p>
-            <h1>Submit batch</h1>
-          </div>
-        </div>
+        <div class="section-heading"><h1>Add an hour</h1></div>
         <div class="query-layout">
           <form id="delivery-form">
             <label
-              >Gzip source extract<input
+              >File (.gz)<input
                 id="batch-file"
                 type="file"
                 accept=".gz"
                 required /></label
             ><label
-              >Immutable delivery key<input
+              >Give it a name<input
                 id="delivery-key"
                 pattern="[a-z][a-z0-9_\-]{2,79}"
                 value="review-hour-03"
                 required /></label
             ><label
-              >UTC interval end<input
+              >End of the hour (UTC)<input
                 id="delivery-end"
                 value="2026-11-28T03:00:00Z"
                 required /></label
             ><label
-              >Expected current revision<input
+              >Version it replaces (0 if new)<input
                 id="expected-revision"
                 type="number"
                 min="0"
                 max="999"
                 value="0"
                 required /></label
-            ><button class="primary" type="submit">Admit delivery</button>
+            ><button class="primary" type="submit">Add it</button>
           </form>
           <section class="admission-notes">
-            <h2>Admission contract</h2>
+            <h2>What to expect</h2>
             <dl>
-              <dt>Identity</dt>
+              <dt>Sending it twice is fine</dt>
+              <dd>You get the first receipt back. Nothing is counted twice.</dd>
+              <dt>A name can’t be reused</dt>
+              <dd>Different data under an old name is turned away.</dd>
+              <dt>There’s a limit</dt>
+              <dd>24 MB a file, and four waiting at a time.</dd>
+              <dt>Nothing shows until it’s checked</dt>
               <dd>
-                Key + hour + expected revision + SHA-256 of received gzip bytes.
-              </dd>
-              <dt>Replay</dt>
-              <dd>
-                The same request returns its original receipt. Changed content
-                under the same key is rejected.
-              </dd>
-              <dt>Capacity</dt>
-              <dd>
-                24 MiB per upload, four pending deliveries, 96 MiB logical
-                spool.
-              </dd>
-              <dt>Validation</dt>
-              <dd>
-                Source bytes, row keys, ordinals and column values must agree
-                before publication.
+                The database’s copy has to match the file exactly before anyone
+                can see it.
               </dd>
             </dl>
             <output id="delivery-result" aria-live="polite"></output>

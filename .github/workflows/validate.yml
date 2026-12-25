@@ -55,6 +55,8 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts
       - run: npm run format:check
+      - name: The page counts exactly like the Go program
+        run: node --test fingers/count.test.js
       - run: python -m pip install -r requirements-dev.txt
       - run: python -m ruff check scripts
       - run: python -m ruff format --check scripts
@@ -82,9 +84,9 @@ jobs:
             evidence/ci-reconciliation.json
             evidence/failure-qualification.json
             evidence/http-validation.json
-            evidence/browser-validation.json
-            evidence/screenshots/
-            evidence/walkthrough.mp4
+            runtime/browser-validation.json
+            runtime/screenshots/
+            runtime/walkthrough.mp4
             runtime/*server*.log
             runtime/overflow-*.json
             runtime/overflow-*.png
